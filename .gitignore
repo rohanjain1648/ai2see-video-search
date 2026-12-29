@@ -1,0 +1,16 @@
+# footage and generated indexes stay local
+videos/
+heldout_videos/
+*.mp4
+*.avi
+index/
+indexes/
+# assessment brief and local tool state
+START_HERE.md
+.remember/
+.claude/
+# secrets and Python noise
+.env*
+.venv/
+__pycache__/
+.pytest_cache/

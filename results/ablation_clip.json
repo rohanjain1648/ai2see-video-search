@@ -1,0 +1,6002 @@
+[
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 0.5,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.551,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.754
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 8.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.273
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.598
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.307
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.707
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 48.0,
+    "ap": 0.31
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.252
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 10.267,
+    "ap": 0.178
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 24.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.208
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.077
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.174
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.358
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.981
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.301
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 0.5,
+  "views": "full+tiles, max",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.667,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.267,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.956
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.992
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.234
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.909
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.761
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.854
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.144
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.139
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.267,
+    "ap": 0.775
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 10.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 4.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.625
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.096
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.129
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.683
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.959
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.423
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 0.5,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.643,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 1.0
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.269
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.884
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.721
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.761
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.15
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.306
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.417
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 30.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.375
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 48.267,
+    "ap": 0.148
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.177
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.616
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.991
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.411
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 1,
+  "views": "full frame",
+  "hits": 10,
+  "of": 19,
+  "mAP": 0.574,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.978
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.817
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 5.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.292
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.693
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.356
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.854
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.413
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.161
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.174
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.184
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.106
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.278
+   },
+   "T01": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.368
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.896
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.331
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 1,
+  "views": "full+tiles, max",
+  "hits": 14,
+  "of": 19,
+  "mAP": 0.655,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 51.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.896
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.874
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.264
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.814
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.728
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.143
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 11.0,
+    "ap": 0.369
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.381
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 4.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.291
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.251
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.53
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.683
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.905
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.0,
+    "ap": 0.422
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 1,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.652,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.911
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.944
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.294
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.871
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.737
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.0,
+    "ap": 0.166
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 57.0,
+    "ap": 0.363
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.298
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.198
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.215
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.577
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.566
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.923
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.413
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 2,
+  "views": "full frame",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.565,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.977
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.856
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.288
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.703
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.364
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.793
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.364
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.5,
+    "ap": 0.239
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.072
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.174
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.075
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.282
+   },
+   "T01": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.334
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.893
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.32
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 2,
+  "views": "full+tiles, max",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.653,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.885
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.909
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.242
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.879
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.704
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.946
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 37.5,
+    "ap": 0.153
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 11.0,
+    "ap": 0.36
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.21
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 0.997
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 7.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.43
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 40.5,
+    "ap": 0.294
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.403
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.677
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.915
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.0,
+    "ap": 0.395
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 2,
+  "views": "full+tiles, mean",
+  "hits": 14,
+  "of": 19,
+  "mAP": 0.634,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.92
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.949
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.278
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.913
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.722
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.896
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.194
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 10.5,
+    "ap": 0.38
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.091
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.205
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.5,
+    "ap": 0.194
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.435
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.561
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.917
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.399
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 4,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.556,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.974
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.793
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.287
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.674
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.351
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.842
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.322
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.236
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.767,
+    "ap": 0.059
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 23.767,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 46.767,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.149
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.069
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.263
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.311
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.903
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.322
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 4,
+  "views": "full+tiles, max",
+  "hits": 14,
+  "of": 19,
+  "mAP": 0.648,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.889
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.916
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 19.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.225
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.854
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.699
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.934
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 37.5,
+    "ap": 0.137
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.253
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.191
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 0.997
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 7.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.507
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 47.767,
+    "ap": 0.301
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.767,
+    "ap": 0.379
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.712
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.267,
+    "ap": 0.916
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 33.767,
+    "ap": 0.394
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "raw",
+  "fps": 4,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.628,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.932
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.953
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.274
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.88
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.701
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.909
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.169
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.267,
+    "ap": 0.347
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.089
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.2
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.208
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.352
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.586
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.928
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.4
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 0.5,
+  "views": "full frame",
+  "hits": 10,
+  "of": 19,
+  "mAP": 0.549,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.744
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.267,
+    "ap": 0.301
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.692
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.295
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.725
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.295
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.155
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.071
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 0.998
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.183
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.07
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.196
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.416
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.301
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 0.5,
+  "views": "full+tiles, max",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.604,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.267,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.931
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.782
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.306
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.685
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.815
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.195
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.123
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 52.267,
+    "ap": 0.078
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 6.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.292
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 40.0,
+    "ap": 0.087
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.211
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.689
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.973
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.423
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 0.5,
+  "views": "full+tiles, mean",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.61,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.907
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.3
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.795
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.752
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.775
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.0,
+    "ap": 0.222
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.267,
+    "ap": 0.115
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.267,
+    "ap": 0.077
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.196
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 48.267,
+    "ap": 0.09
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.243
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.705
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.411
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 1,
+  "views": "full frame",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.581,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.935
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.795
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.312
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.747
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.342
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.0,
+    "ap": 0.422
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.145
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.068
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 1.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.177
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.082
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.375
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.464
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.934
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.331
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 1,
+  "views": "full+tiles, max",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.619,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.857
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.734
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.344
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.672
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.767
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 25.0,
+    "ap": 0.183
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.0,
+    "ap": 0.154
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.073
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 6.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.261
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 40.0,
+    "ap": 0.237
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.6
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.0,
+    "ap": 0.656
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.916
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.0,
+    "ap": 0.422
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 1,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.643,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.911
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.858
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.326
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.773
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.77
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.0,
+    "ap": 0.361
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 0.14
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.071
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.208
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.186
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.643
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.7
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.931
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.413
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 2,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.581,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.953
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.845
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.305
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.813
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.341
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.834
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.414
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.5,
+    "ap": 0.2
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.057
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 1.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.5,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.179
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.063
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.349
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.455
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.922
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.32
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 2,
+  "views": "full+tiles, max",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.632,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 26.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.871
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.774
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.331
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.742
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.728
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.963
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.222
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 8.5,
+    "ap": 0.213
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.092
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 0.996
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.253
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 40.5,
+    "ap": 0.318
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.466
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.719
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.926
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.0,
+    "ap": 0.395
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 2,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.646,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.912
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.881
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.305
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.849
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.748
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.904
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.352
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 0.5,
+    "ap": 0.237
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.067
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.195
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.185
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.574
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.741
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.927
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.399
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 4,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.573,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.955
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.8
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.305
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.77
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.767,
+    "ap": 0.335
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.857
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.398
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.212
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.767,
+    "ap": 0.053
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 23.767,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 46.767,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.157
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.057
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.323
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.414
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.924
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.322
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 4,
+  "views": "full+tiles, max",
+  "hits": 14,
+  "of": 19,
+  "mAP": 0.631,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 26.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.767,
+    "ap": 0.883
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.795
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.287
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.744
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.724
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.949
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.224
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 0.15
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 52.267,
+    "ap": 0.074
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 0.996
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.268
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 41.267,
+    "ap": 0.399
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.431
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.745
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.267,
+    "ap": 0.934
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 33.767,
+    "ap": 0.394
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "no command",
+  "fps": 4,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.639,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.925
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.874
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.297
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.825
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.733
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.921
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.358
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 0.194
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.767,
+    "ap": 0.057
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.175
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.215
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 30.767,
+    "ap": 0.507
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.717
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.943
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.4
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 0.5,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.53,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.754
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 8.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 32.267,
+    "ap": 0.1
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.598
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.307
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.707
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 48.0,
+    "ap": 0.31
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.252
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 10.267,
+    "ap": 0.178
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 24.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.208
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.077
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.174
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.18
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.226
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 0.5,
+  "views": "full+tiles, max",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.716,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.267,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.956
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.992
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.702
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.909
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.761
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.854
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.144
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.139
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.267,
+    "ap": 0.775
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 10.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 4.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.625
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.096
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.129
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.746
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.991
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.785
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 0.5,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.68,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 1.0
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.519
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.884
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.721
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.761
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.15
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.306
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.417
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 30.267,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.375
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 48.267,
+    "ap": 0.148
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.177
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.762
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.704
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 1,
+  "views": "full frame",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.563,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.978
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.817
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 5.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 32.0,
+    "ap": 0.101
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.693
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.356
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.854
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.413
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.161
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.174
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.184
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.106
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.278
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.345
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.986
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.26
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 1,
+  "views": "full+tiles, max",
+  "hits": 16,
+  "of": 19,
+  "mAP": 0.693,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 51.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.896
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.874
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.698
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.814
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.728
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.143
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 11.0,
+    "ap": 0.369
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.381
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 4.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.291
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.251
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.53
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.67
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.882
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.758
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 1,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.693,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.911
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.944
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.617
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.871
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.737
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.0,
+    "ap": 0.166
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 57.0,
+    "ap": 0.363
+   },
+   "D06": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.298
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.198
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.215
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.577
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.693
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.951
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.702
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 2,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.553,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.977
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.856
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 43.5,
+    "ap": 0.101
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.703
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.364
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.793
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.364
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.5,
+    "ap": 0.239
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.072
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.174
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.075
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.282
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.276
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.975
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.264
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 2,
+  "views": "full+tiles, max",
+  "hits": 17,
+  "of": 19,
+  "mAP": 0.694,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.885
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.909
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.691
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.879
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.704
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.946
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 37.5,
+    "ap": 0.153
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 11.0,
+    "ap": 0.36
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.21
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 0.997
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 7.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.43
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 40.5,
+    "ap": 0.294
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.403
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.737
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.884
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.713
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 2,
+  "views": "full+tiles, mean",
+  "hits": 16,
+  "of": 19,
+  "mAP": 0.676,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.92
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.949
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.563
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.913
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.722
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.896
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.194
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 10.5,
+    "ap": 0.38
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.091
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.205
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.5,
+    "ap": 0.194
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.435
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.77
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.95
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.665
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 4,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.543,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.974
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.793
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.1
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.674
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.351
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.842
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.322
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.236
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.767,
+    "ap": 0.059
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 23.767,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 46.767,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.149
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.069
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.263
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.255
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.98
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.254
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 4,
+  "views": "full+tiles, max",
+  "hits": 16,
+  "of": 19,
+  "mAP": 0.691,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.889
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.916
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 19.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.672
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.854
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.699
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.934
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 37.5,
+    "ap": 0.137
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.253
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 45.5,
+    "ap": 0.191
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 0.997
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 7.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.507
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 47.767,
+    "ap": 0.301
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.767,
+    "ap": 0.379
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.783
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.267,
+    "ap": 0.921
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.704
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "main event",
+  "fps": 4,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.667,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.932
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.953
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.514
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.88
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.701
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.909
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.169
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.267,
+    "ap": 0.347
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.089
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.5,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 29.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.2
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.208
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.352
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.802
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.97
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.767,
+    "ap": 0.645
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 0.5,
+  "views": "full frame",
+  "hits": 10,
+  "of": 19,
+  "mAP": 0.534,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.744
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 32.0,
+    "ap": 0.11
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.692
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.295
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.725
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.295
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.155
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 58.267,
+    "ap": 0.071
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 0.998
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.267,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.183
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.07
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.196
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.323
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.286
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 0.5,
+  "views": "full+tiles, max",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.649,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 54.267,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.931
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.782
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.692
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.685
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.815
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.195
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.123
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 52.267,
+    "ap": 0.078
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 6.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.292
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 40.0,
+    "ap": 0.087
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.211
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.738
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.918
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.892
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 0.5,
+  "views": "full+tiles, mean",
+  "hits": 13,
+  "of": 19,
+  "mAP": 0.644,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 1.0
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.907
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.599
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.795
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.752
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.775
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 28.0,
+    "ap": 0.222
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.267,
+    "ap": 0.115
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.267,
+    "ap": 0.077
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 0.267,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.196
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 48.267,
+    "ap": 0.09
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.243
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.651
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 1.0
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.822
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 1,
+  "views": "full frame",
+  "hits": 11,
+  "of": 19,
+  "mAP": 0.572,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.935
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.795
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.113
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.747
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.342
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.0,
+    "ap": 0.422
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.0,
+    "ap": 0.145
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.068
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 1.0,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.177
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.082
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.375
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.433
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.986
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.336
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 1,
+  "views": "full+tiles, max",
+  "hits": 14,
+  "of": 19,
+  "mAP": 0.656,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 25.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.857
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.734
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.699
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.672
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.767
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.887
+   },
+   "D04": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 25.0,
+    "ap": 0.183
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.0,
+    "ap": 0.154
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.073
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 6.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.261
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 40.0,
+    "ap": 0.237
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.6
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.0,
+    "ap": 0.686
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.848
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.812
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 1,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.677,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 17.0,
+    "ap": 0.911
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.858
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 23.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.632
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.773
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.77
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.917
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.0,
+    "ap": 0.361
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 50.0,
+    "ap": 0.14
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.071
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 40.0,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.208
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.186
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.643
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.634
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.948
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.811
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 2,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.572,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.953
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 38.0,
+    "ap": 0.845
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 0.11
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.813
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.341
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.834
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.414
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.5,
+    "ap": 0.2
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.0,
+    "ap": 0.057
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 1.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 34.5,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.179
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.063
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.349
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.399
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.982
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.0,
+    "ap": 0.338
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 2,
+  "views": "full+tiles, max",
+  "hits": 17,
+  "of": 19,
+  "mAP": 0.673,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 26.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.871
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.774
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 56.0,
+    "ap": 0.704
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.742
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.728
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.963
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.222
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 8.5,
+    "ap": 0.213
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.092
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 0.996
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.253
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 40.5,
+    "ap": 0.318
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.466
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.763
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 16.0,
+    "ap": 0.879
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 52.0,
+    "ap": 0.8
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 2,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.684,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.912
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.0,
+    "ap": 0.881
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.585
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.849
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.748
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.904
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.352
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 0.5,
+    "ap": 0.237
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 39.0,
+    "ap": 0.067
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 9.0,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.195
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.185
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 31.0,
+    "ap": 0.574
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.0,
+    "ap": 0.751
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.961
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.0,
+    "ap": 0.798
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 4,
+  "views": "full frame",
+  "hits": 12,
+  "of": 19,
+  "mAP": 0.564,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.955
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.8
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 3.5,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.767,
+    "ap": 0.109
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.77
+   },
+   "D02": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.767,
+    "ap": 0.335
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.857
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 1.5,
+    "ap": 0.398
+   },
+   "D05": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 59.767,
+    "ap": 0.212
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 2.767,
+    "ap": 0.053
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 23.767,
+    "ap": 0.999
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 46.767,
+    "ap": 0.998
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.157
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.057
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.323
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.362
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.988
+   },
+   "T03": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.767,
+    "ap": 0.335
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 4,
+  "views": "full+tiles, max",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.674,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 26.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.767,
+    "ap": 0.883
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 34.267,
+    "ap": 0.795
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.681
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.744
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.724
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.949
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.224
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 0.15
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 52.267,
+    "ap": 0.074
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 0.996
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.268
+   },
+   "D10": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 41.267,
+    "ap": 0.399
+   },
+   "D11": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 32.267,
+    "ap": 0.431
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 33.5,
+    "ap": 0.77
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 15.267,
+    "ap": 0.911
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.767,
+    "ap": 0.81
+   }
+  }
+ },
+ {
+  "model": "clip-b32",
+  "text": "both",
+  "fps": 4,
+  "views": "full+tiles, mean",
+  "hits": 15,
+  "of": 19,
+  "mAP": 0.676,
+  "detail": {
+   "Q01": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 35.5,
+    "ap": 1.0
+   },
+   "Q02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.925
+   },
+   "Q03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.874
+   },
+   "Q04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 20.767,
+    "ap": 1.0
+   },
+   "Q05": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 55.767,
+    "ap": 0.532
+   },
+   "D01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.825
+   },
+   "D02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 54.267,
+    "ap": 0.733
+   },
+   "D03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.921
+   },
+   "D04": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 2.5,
+    "ap": 0.358
+   },
+   "D05": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 3.267,
+    "ap": 0.194
+   },
+   "D06": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 38.767,
+    "ap": 0.057
+   },
+   "D07": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 8.767,
+    "ap": 1.0
+   },
+   "D08": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.5,
+    "ap": 1.0
+   },
+   "D09": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.175
+   },
+   "D10": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.215
+   },
+   "D11": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 30.767,
+    "ap": 0.507
+   },
+   "T01": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 35.267,
+    "ap": 0.75
+   },
+   "T02": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.976
+   },
+   "T03": {
+    "hit": true,
+    "video_id": "V2",
+    "time_s": 51.767,
+    "ap": 0.793
+   }
+  }
+ }
+]

@@ -1,0 +1,6 @@
+[
+  {"id": "H1", "start_s": 60, "duration_s": 60, "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/11/2018-03-11.11-25-00.11-30-00.school.G330.r13.avi"},
+  {"id": "H2", "start_s": 60, "duration_s": 60, "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/11/2018-03-11.11-30-00.11-35-00.bus.G508.r13.avi"},
+  {"id": "H3", "start_s": 60, "duration_s": 60, "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/11/2018-03-11.11-30-00.11-35-00.bus.G506.r13.avi"},
+  {"id": "H4", "start_s": 60, "duration_s": 60, "url": "https://mevadata-public-01.s3.amazonaws.com/drops-123-r13/2018-03-11/11/2018-03-11.11-25-00.11-30-00.school.G328.r13.avi"}
+]

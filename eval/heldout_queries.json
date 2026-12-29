@@ -1,0 +1,17 @@
+[
+  {"id": "H01", "text": "Find an indoor gymnasium with a basketball court.", "video_id": "H1", "windows": [[0, 60]]},
+  {"id": "H02", "text": "Find a man in a white cap carrying a black bag.", "video_id": "H1", "windows": [[10, 60]]},
+  {"id": "H03", "text": "Show a person in a striped shirt walking past a trash can.", "video_id": "H1", "windows": [[15, 17.6]]},
+  {"id": "H04", "text": "Find a man in a red jacket walking across the court with a bag.", "video_id": "H1", "windows": [[29.5, 38.6]]},
+  {"id": "H05", "text": "Show a person in black walking onto the court after the man in red has left.", "video_id": "H1", "windows": [[38.9, 42.5], [53.9, 60]]},
+  {"id": "H06", "text": "Show two men in dark suits walking in beside the long table.", "video_id": "H1", "windows": [[36.4, 42]]},
+  {"id": "H07", "text": "Find a long table with food on it next to a black trash can.", "video_id": "H1", "windows": [[0, 60]]},
+  {"id": "H08", "text": "Find a person sitting alone on a bench in a long passage.", "video_id": "H2", "windows": [[0, 60]]},
+  {"id": "H09", "text": "Show a painting of two eyes hanging on a wall.", "video_id": "H2", "windows": [[0, 60]]},
+  {"id": "H10", "text": "Find a wooden bench with papers left on it.", "video_id": "H2", "windows": [[0, 60]]},
+  {"id": "H11", "text": "Find a building entrance with white benches outside.", "video_id": "H3", "windows": [[0, 60]]},
+  {"id": "H12", "text": "Show a white pickup truck parked next to a building.", "video_id": "H3", "windows": [[0, 60]]},
+  {"id": "H13", "text": "Find a row of parked cars under a cloudy sky.", "video_id": "H4", "windows": [[0, 60]]},
+  {"id": "H14", "text": "Show a few people walking along the grass in the distance.", "video_id": "H4", "windows": [[10, 60]]},
+  {"id": "H15", "text": "Find a red car at the end of a row of parked vehicles.", "video_id": "H4", "windows": [[0, 60]]}
+]

@@ -1,0 +1,29 @@
+"""Turn a question into the text that is embedded."""
+import re
+
+_COMMAND = re.compile(
+    r"^\s*(?:please\s+)?(?:find|show|locate|get|retrieve|identify)(?:\s+(?:me|us))?\s+", re.I)
+_ORDER = r"(?:after|before|once|until|prior to|following)"
+_LEADING_CLAUSE = re.compile(rf"^{_ORDER}\s[^,]+,\s*(?:then\s+)?(.+)$", re.I | re.S)
+_TRAILING_CLAUSE = re.compile(rf"^(.+?)[\s,]+{_ORDER}\s.+$", re.I | re.S)
+_NO_CONTENT = re.compile(r"^(?:the\s+|a\s+)?(?:moment|time|scene|frame|point|part|what happens)s?$", re.I)
+
+
+def drop_command(text: str) -> str:
+    """Remove a leading "Find ..." or "Show me ...", which image captions never contain."""
+    return _COMMAND.sub("", text).strip() or text.strip()
+
+
+def main_event(text: str) -> str:
+    """Keep the requested event and drop a before/after clause.
+
+    "a pedestrian after the bus is gone" -> "a pedestrian". An image embedding has no
+    notion of "gone", so naming the bus pulls the search towards frames that show it.
+    The text is returned unchanged if nothing searchable would remain.
+    """
+    text = text.strip()
+    match = _LEADING_CLAUSE.match(text) or _TRAILING_CLAUSE.match(text)
+    if not match:
+        return text
+    event = match.group(1).strip(" ,")
+    return text if _NO_CONTENT.match(drop_command(event)) else event
