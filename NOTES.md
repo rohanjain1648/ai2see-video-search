@@ -52,6 +52,11 @@ changes in log-odds, so the two models can be compared.
 The first model lost most when the unworn jacket was hidden: that jacket won the search. The second model
 hardly noticed it.
 
+**Automated test.** `test_an_unworn_jacket_does_not_beat_a_worn_one` in `tests/test_pipeline.py` repeats this miss
+in a small drawn video, where a red jacket lies apart from a blue person in every frame but one. Simple stand-ins
+replace the two models. The first alone picks a wrong frame; with the second look the right frame wins. The test
+checks that the pipeline can fix such a miss, not that the real models see well.
+
 ## Prediction and outcome
 
 The left column is copied from commit `3b11f75`, made before the second model was run on any question.
@@ -135,6 +140,11 @@ pieces, dropping the first tokenizer and scoring five crops at a time instead of
 model's word table in its file saved 0.5 GB more, and 0.7 GB on the GPU. The second model's output stayed the same,
 bit for bit, on 100 pictures.
 
+**Without a GPU** the second model stays off, and CLIP alone finds 9 of the 13
+([answers](results/checkpoint2/cpu_answers.json)). With `--rerank` it finds 10, now with Q13
+([answers](results/checkpoint2/cpu_rerank_answers.json), computed on the GPU to save time). On the CPU I timed only
+Q11: 143 s and 4.3 GB of main memory, on battery, with the same frame as on the GPU.
+
 ## Where it still fails
 
 - **Outside the best 20**, a right frame is never seen again. This limits E06, D05 and D13.
@@ -148,9 +158,10 @@ bit for bit, on 100 pictures.
 
 - **Rounding decides close calls.** The second model computes in 16 bits. Scoring the same crops in batches of 1, 5
   or 10 should change nothing, but it moves their log-odds by about 0.14, at most 0.46. With batches of ten instead
-  of five, Q13 was right, and three of the questions kept aside changed sides (27 right instead of 28). One
-  question more or less therefore means nothing. Keeping the model's running sum in 32 bits hardly helped (0.12),
-  and scoring one crop at a time takes three times as long.
+  of five, Q13 was right, and three of the questions kept aside changed sides (27 right instead of 28). One question
+  more or less therefore means nothing. Of the 13 supplied questions only Q13 is that close: for Q01-Q10 all five
+  finalists are right, Q11 leads by 1.4 and Q12 trails by 4.4. Keeping the model's running sum in 32 bits
+  hardly helped (0.12), and scoring one crop at a time takes three times as long.
 - Questions and labels were written by the coding agent. The label of Q12 first included 53.4 to 54.3 s and was
   corrected when the answer was checked by eye, which turned one right answer into a miss.
 - The settings were chosen on the first set. The second set was scored only after the design was frozen
