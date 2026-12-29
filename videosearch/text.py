@@ -3,7 +3,8 @@ import re
 
 _COMMAND = re.compile(
     r"^\s*(?:please\s+)?(?:find|show|locate|get|retrieve|identify)(?:\s+(?:me|us))?\s+", re.I)
-_ORDER = r"(?:after|before|once|until|prior to|following)"
+# "following" is left out: "a man following a cyclist" is an action, not an order.
+_ORDER = r"(?:(?:just|right|soon|shortly|immediately)\s+)?(?:after|before|once|until|prior to)"
 _LEADING_CLAUSE = re.compile(rf"^{_ORDER}\s[^,]+,\s*(?:then\s+)?(.+)$", re.I | re.S)
 _TRAILING_CLAUSE = re.compile(rf"^(.+?)[\s,]+{_ORDER}\s.+$", re.I | re.S)
 _NO_CONTENT = re.compile(r"^(?:the\s+|a\s+)?(?:moment|time|scene|frame|point|part|what happens)s?$", re.I)

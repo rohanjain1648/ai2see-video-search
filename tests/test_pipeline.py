@@ -118,6 +118,9 @@ def test_drop_command_only_drops_a_leading_command():
     ("Show me what happens after the bus leaves", "Show me what happens after the bus leaves"),
     ("a man waiting while a bus passes", "a man waiting while a bus passes"),  # both are visible
     ("the moment before the door opens", "the moment before the door opens"),  # nothing left to search
+    ("Show the moment just before the door opens", "Show the moment just before the door opens"),
+    ("a man sitting down shortly after the bell", "a man sitting down"),
+    ("a man following a cyclist", "a man following a cyclist"),  # an action, not an order
     ("an afternoon crowd", "an afternoon crowd"),
 ])
 def test_main_event_drops_only_ordering_clauses(text, event):
