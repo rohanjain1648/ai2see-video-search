@@ -5,7 +5,10 @@ heldout_videos/
 *.avi
 index/
 indexes/
-# assessment brief and local tool state
+# assessment packages (footage and briefs) and local tool state
+stage 1/
+AI2SEE_Stage_*/
+*.zip
 START_HERE.md
 .remember/
 .claude/

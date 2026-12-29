@@ -1,0 +1,14 @@
+{
+  "format_version": 1,
+  "model": "siglip2-b16-384",
+  "repo": "google/siglip2-base-patch16-384",
+  "revision": "f775b65a79762255128c981547af89addcfe0f88",
+  "device": "cuda",
+  "fps": 1.0,
+  "tiles": true,
+  "frames": 240,
+  "vectors": 2160,
+  "indexing_seconds": 28.93,
+  "model_load_seconds": 15.7,
+  "index_bytes": 3349000
+}
