@@ -1,3 +1,52 @@
+# Notes: checkpoint 2
+
+The explanation and prediction below were committed before the second model was run or any search code
+was changed. Results follow in a later commit.
+
+## The miss: Q11
+
+> Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.
+
+The frozen baseline returns V4 at 47.0 s, where nobody is bending. The person bends from 26.0 to 35.3 s.
+The best of those frames, 34.0 s, is ranked 7th of 240 (0.159 against 0.166).
+
+**What the footage shows.** The crop that won at 47.0 s cuts the black-jacket person in half at its right
+edge. What it shows in full is a black jacket hanging on a chair, a different person with tied-up hair
+walking at the back, and a bag by the wall.
+
+**Explanation.** Each crop becomes one vector before any question is known. That vector records which things
+are present, not which belongs to whom. A jacket on a chair therefore counts as much as a jacket on the
+person bending.
+
+**Test.** Blur one thing at a time in the winning crop and score it again (`scripts/hide_test.py`).
+
+| Hidden | 47.0 s, wrong frame (0.166) | 28.0 s, right frame (0.156) |
+|---|---|---|
+| The jacket on the chair | **-0.029** | +0.001 |
+| The black-jacket person | -0.006 (cut in half) | **-0.048** (with the bag) |
+| Whoever is walking at the back | -0.006 | +0.001 |
+| The person in the blue shirt | -0.002 | 0.000 |
+
+An unworn jacket won the search. Without it the wrong frame scores 0.137, below the right one.
+
+## Prediction
+
+**The one change:** take the 20 best frames from the current search and let a small vision-language model
+put them in a new order. It reads the picture and the sentence together, so it can check that the jacket is
+on the person who is bending.
+
+1. **Q11** moves into 26.0-35.3 s.
+2. **Q10, Q12 and Q13** can also be fixed, because their right frames are already ranked 2, 2 and 4. Q13 is the
+   least certain: only one sampled frame shows the person getting up.
+3. **E06, D05 and D13** stay wrong. Their right frames are ranked 52, 30 and 69, so the second model never
+   sees them.
+4. **Q01-Q09** stay right. The risk is small things, such as the hydrant in Q07, if the second model sees less
+   detail than the crops did.
+5. **If the explanation is right**, hiding the jacket on the chair will barely change the second model's score.
+6. **Cost:** from 7 ms to more than a second per question, about 2 GB more GPU memory, and a 1.7 GB download.
+
+---
+
 # Notes: checkpoint 1
 
 All five questions return a frame that shows the requested evidence
