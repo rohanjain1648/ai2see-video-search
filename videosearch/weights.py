@@ -66,10 +66,16 @@ class WordTable(torch.nn.Module):
 
 def load_pretrained(model_class, repo: str, revision: str, file: str, device: str, dtype: torch.dtype,
                     prefix: str = ""):
-    """Build a Hugging Face model on the device and read its weights, except the word table."""
+    """Fetch a Hugging Face model and build it on the device."""
     from huggingface_hub import hf_hub_download
     config = model_class.config_class.from_pretrained(repo, revision=revision)
-    path = hf_hub_download(repo, file, revision=revision)
+    return build_model(model_class, config, hf_hub_download(repo, file, revision=revision), device, dtype, prefix)
+
+
+def build_model(model_class, config, path: str | Path, device: str, dtype: torch.dtype, prefix: str = ""):
+    """Build a model on the device and read its weights, except the word table."""
+    for part in config.sub_configs:  # each part of a model would follow its own settings instead
+        getattr(config, part).dtype = dtype
     reads_text = hasattr(config.get_text_config(), "vocab_size")
     if reads_text:
         config.get_text_config().vocab_size = 1  # a placeholder, replaced below

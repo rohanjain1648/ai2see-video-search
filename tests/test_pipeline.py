@@ -18,7 +18,7 @@ from videosearch.index import Index, build  # noqa: E402
 from videosearch.rerank import fit, rerank, to_patches  # noqa: E402
 from videosearch.text import drop_command, main_event  # noqa: E402
 from videosearch.video import find_videos, sample_frames, view_boxes  # noqa: E402
-from videosearch.weights import WordTable, read_weights  # noqa: E402
+from videosearch.weights import WordTable, build_model, read_weights  # noqa: E402
 
 
 def grey(level):
@@ -230,6 +230,30 @@ def test_word_vectors_are_taken_from_the_file_when_needed(tmp_path):
     ids = torch.tensor([[7, 3, 3], [49, 0, 7]])
     assert torch.equal(WordTable(tmp_path / "m.safetensors", "words", torch.float16)(ids),
                        torch.nn.functional.embedding(ids, table.half()))
+
+
+def test_a_model_uses_the_requested_number_format_throughout(tmp_path):
+    """Qwen3.5's settings ask for 16-bit numbers in its language half only, which crashed on a CPU."""
+    import torch
+    from safetensors.torch import save_file
+    from transformers import Qwen3_5Config, Qwen3_5Model
+    config = Qwen3_5Config(
+        text_config=dict(vocab_size=40, hidden_size=16, intermediate_size=16, num_hidden_layers=2,
+                         layer_types=["linear_attention", "full_attention"], num_attention_heads=2,
+                         num_key_value_heads=1, head_dim=32, linear_key_head_dim=8, linear_value_head_dim=8,
+                         linear_num_key_heads=2, linear_num_value_heads=2,
+                         rope_parameters=dict(rope_type="default", rope_theta=10000.0, mrope_interleaved=True,
+                                              mrope_section=[2, 1, 1], partial_rotary_factor=0.25)),
+        vision_config=dict(depth=1, hidden_size=16, intermediate_size=16, num_heads=2, out_hidden_size=16,
+                           num_position_embeddings=16))
+    original = Qwen3_5Model._from_config(config, dtype=torch.float32).eval()
+    save_file({name: p.detach() for name, p in original.named_parameters()}, tmp_path / "m.safetensors")
+    ids = torch.tensor([[5, 39, 5, 0]])
+    with torch.inference_mode():
+        expected = original(input_ids=ids).last_hidden_state
+        config.text_config.dtype = torch.bfloat16
+        model = build_model(Qwen3_5Model, config, tmp_path / "m.safetensors", "cpu", torch.float32)
+        assert torch.equal(model(input_ids=ids).last_hidden_state, expected)
 
 
 def test_a_damaged_video_does_not_stop_the_others(tmp_path):
