@@ -1,4 +1,4 @@
-"""Second look: a small vision-language model re-orders the best frames of the first search.
+"""Second look: a small vision-language model re-orders the best frames and checks the winner.
 
 The first model turns a picture into one vector before it knows the question, so it can tell
 which things are present but not which belong together. This one reads the picture and the
@@ -21,6 +21,9 @@ WEIGHTS = "model.safetensors-00001-of-00001.safetensors"
 PROMPT = ("<|im_start|>user\n<|vision_start|>{image}<|vision_end|>"
           'Does this picture show the following: "{question}"? Answer yes or no.<|im_end|>\n'
           "<|im_start|>assistant\n<think>\n\n</think>\n\n")
+CHECK_PROMPT = PROMPT.replace("<|vision_start|>{image}<|vision_end|>Does this picture", (
+    "<|vision_start|>{scene}<|vision_end|><|vision_start|>{crop}<|vision_end|>"
+    "The first picture shows a scene and the second a closer look at part of it. Do they"))
 SHORTLIST, FINALISTS = 20, 5
 CROP_PIXELS, SCENE_PIXELS = 512 * 512, 960 * 544
 BATCH_PIXELS = 5 * CROP_PIXELS  # ten crops at a time need 200 MB more and are no faster
@@ -81,12 +84,28 @@ class Judge:
                 odds[part] = self._batch(question, [pictures[i] for i in part], size)
         return odds
 
-    @torch.inference_mode()
+    def confirm(self, question: str, scene: np.ndarray, crop: np.ndarray) -> float:
+        """log(P(yes) / P(no)) when the whole picture and the matching crop are shown together."""
+        (scene, scene_grid), (crop, crop_grid) = (
+            to_patches([p], fit(p.shape[1], p.shape[0], pixels), self.device)
+            for p, pixels in ((scene, SCENE_PIXELS), (crop, CROP_PIXELS)))
+        prompt = CHECK_PROMPT.format(scene=self._image(scene), crop=self._image(crop), question=question)
+        return float(self._ask(prompt, 1, torch.cat([scene, crop]), torch.cat([scene_grid, crop_grid]))[0])
+
     def _batch(self, question: str, pictures, size: tuple[int, int]) -> np.ndarray:
         patches, grid = to_patches(pictures, size, self.device)
-        image = "<|image_pad|>" * (len(patches) // len(pictures) // MERGE ** 2)
-        ids = self.tokenizer(PROMPT.format(image=image, question=question), add_special_tokens=False,
-                             return_tensors="pt")["input_ids"].to(self.device).repeat(len(pictures), 1)
+        prompt = PROMPT.format(image=self._image(patches[: len(patches) // len(pictures)]), question=question)
+        return self._ask(prompt, len(pictures), patches, grid)
+
+    @staticmethod
+    def _image(patches: torch.Tensor) -> str:
+        """The placeholders that one picture's patches will replace in the prompt."""
+        return "<|image_pad|>" * (len(patches) // MERGE ** 2)
+
+    @torch.inference_mode()
+    def _ask(self, prompt: str, copies: int, patches: torch.Tensor, grid: torch.Tensor) -> np.ndarray:
+        ids = self.tokenizer(prompt, add_special_tokens=False,
+                             return_tensors="pt")["input_ids"].to(self.device).repeat(copies, 1)
         output = self.model(input_ids=ids, attention_mask=torch.ones_like(ids), pixel_values=patches,
                             image_grid_thw=grid, use_cache=False,
                             mm_token_type_ids=(ids == self.model.config.image_token_id).int())

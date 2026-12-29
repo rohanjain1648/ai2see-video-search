@@ -13,9 +13,11 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from main import cmd_search, load_queries  # noqa: E402
+from scripts import rejection  # noqa: E402
+from main import cmd_search, load_queries, main  # noqa: E402
 from videosearch.index import Index, build  # noqa: E402
 from videosearch.rerank import fit, rerank, to_patches  # noqa: E402
+from videosearch.search import find  # noqa: E402
 from videosearch.text import drop_command, main_event  # noqa: E402
 from videosearch.video import find_videos, sample_frames, view_boxes  # noqa: E402
 from videosearch.weights import WordTable, build_model, read_weights  # noqa: E402
@@ -128,28 +130,44 @@ class PresentThings(FakeEncoder):
 class WornJacket:
     """Stands in for the second model: looks at the pixels and asks if red sits right on top of blue."""
 
-    def __init__(self):
-        self.questions = []
+    name = "worn jacket"
+
+    def __init__(self, device="cpu"):
+        self.questions, self.checked = [], []
 
     def log_odds(self, question, pictures, pixels):
         self.questions.append(question)
         worn = [(is_colour(p, RED)[:-4] & is_colour(p, BLUE)[4:]).any() for p in pictures]
         return np.where(worn, 5.0, -5.0)
 
+    def confirm(self, question, scene, crop):
+        self.checked.append(question)
+        return float(WornJacket().log_odds(question, [crop], 0)[0])
 
-@pytest.fixture
-def jacket_index(tmp_path):
-    """A red jacket lies far from a blue person, except at 2 s, when the person wears it."""
+
+def jacket_clip(folder, worn_at_ms):
+    """A red jacket lies far from a blue person, except when the person wears it."""
     def draw(ms):
         image = grey(128)
-        if ms == 2000:
+        if ms == worn_at_ms:
             return patch(patch(image, RED, 40, 20, 12), BLUE, 40, 32, 12)
         return patch(patch(image, RED, 0, 36, 28), BLUE, 68, 4, 28)
 
-    (tmp_path / "clips").mkdir()
-    write_clip(tmp_path / "clips/a.mp4", range(0, 4001, 1000), draw=draw)
-    build(tmp_path / "clips", tmp_path / "idx", PresentThings(), fps=1, tiles=True).save()
-    return Index.load(tmp_path / "idx")
+    (folder / "clips").mkdir()
+    write_clip(folder / "clips/a.mp4", range(0, 4001, 1000), draw=draw)
+    build(folder / "clips", folder / "idx", PresentThings(), fps=1, tiles=True).save()
+    return Index.load(folder / "idx")
+
+
+@pytest.fixture
+def jacket_index(tmp_path):
+    return jacket_clip(tmp_path, worn_at_ms=2000)
+
+
+@pytest.fixture
+def unworn_index(tmp_path_factory):
+    """The near miss: the same jacket and the same person, but nobody ever wears it."""
+    return jacket_clip(tmp_path_factory.mktemp("unworn"), worn_at_ms=None)
 
 
 JACKET_QUERY = np.array([1, 1, 0], np.float32) / np.sqrt(2)
@@ -173,6 +191,75 @@ def test_a_shorter_shortlist_never_reaches_the_right_frame(jacket_index):
     """The known limit: the second model can only choose from what the first one hands it."""
     answers = rerank(jacket_index, JACKET_QUERY, "a blue person in a red jacket", WornJacket(), shortlist=4)
     assert len(answers) == 4 and 2.0 not in [a["time_s"] for a in answers]
+
+
+def test_a_near_miss_is_rejected_although_the_first_model_likes_it_as_much(jacket_index, unworn_index):
+    assert unworn_index.best(JACKET_QUERY)["score"] == jacket_index.best(JACKET_QUERY)["score"]
+    question = "a blue person in a red jacket"
+    assert find(jacket_index, JACKET_QUERY, question, WornJacket()) == {"video_id": "a", "time_s": 2.0, "score": 0.9933}
+    assert find(unworn_index, JACKET_QUERY, question, WornJacket()) is None
+
+
+def test_the_threshold_decides_and_zero_never_rejects(jacket_index, unworn_index):
+    question = "a blue person in a red jacket"
+    assert find(jacket_index, JACKET_QUERY, question, WornJacket(), min_score=0.9934) is None
+    assert find(unworn_index, JACKET_QUERY, question, WornJacket(), min_score=0)["score"] == 0.0067
+
+
+def test_the_check_leaves_out_what_one_picture_cannot_show(jacket_index):
+    """A frame of the walker cannot show that the bus left before, so asking for that loses real matches."""
+    judge = WornJacket()
+    find(jacket_index, JACKET_QUERY, "Show a person in a jacket after the bus is gone.", judge)
+    assert judge.checked == ["a person in a jacket"]
+    assert set(judge.questions) == {"a person in a jacket after the bus is gone"}
+
+
+def test_without_reordering_the_first_choice_is_still_checked(jacket_index):
+    """What runs without a GPU: the first model picks an unworn jacket, and the check catches it."""
+    judge = WornJacket()
+    assert find(jacket_index, JACKET_QUERY, "a blue person in a red jacket", judge, reorder=False) is None
+    assert judge.questions == [] and len(judge.checked) == 1
+
+
+@pytest.mark.parametrize("options, found", [
+    (["--rerank"], True), (["--rerank", "--min-score", "0.9999"], False), ([], False), (["--no-check"], True)])
+def test_search_writes_the_required_format(jacket_index, tmp_path, monkeypatch, options, found):
+    class SearchEncoder(PresentThings):
+        def __init__(self, name, device):
+            pass
+
+        def encode_text(self, text):
+            return JACKET_QUERY
+
+        def unload(self):
+            pass
+
+    monkeypatch.setattr("videosearch.encoder.Encoder", SearchEncoder)
+    monkeypatch.setattr("videosearch.rerank.Judge", WornJacket)
+    (tmp_path / "q.json").write_text(json.dumps([{"id": "demo", "text": "Find a blue person in a red jacket."}]))
+    monkeypatch.setattr(sys, "argv", ["main.py", "search", "--index", str(tmp_path / "idx"), "--queries",
+                                      str(tmp_path / "q.json"), "--out", str(tmp_path / "a.json"), *options])
+    main()
+    answers = json.loads((tmp_path / "a.json").read_text())
+    if found:
+        assert [list(a) for a in answers] == [["id", "status", "video_id", "time_s", "score"]]
+        assert answers[0]["status"] == "FOUND"
+    else:
+        assert answers == [{"id": "demo", "status": "NOT_FOUND"}]
+
+
+def test_rejections_are_counted_against_the_labels():
+    """A mistake here would falsify every number in the notes, so each outcome is counted once by hand."""
+    labels = [{"where": {"V1": [[3, 5]]}}] * 4 + [{"where": {}}] * 2
+    answers = [{"video_id": v, "time_s": t} for v, t in
+               (("V1", 5), ("V1", 3), ("V1", 6), ("V2", 4), ("V1", 4), ("V2", 0))]
+    kinds = [rejection.kind(label, answer) for label, answer in zip(labels, answers)]
+    assert kinds == ["right", "right", "wrong", "wrong", "impossible", "impossible"]
+    scores = np.array([0.9, 0.5, 0.8, 0.2, 0.7, 0.1])
+    assert rejection.count(kinds, scores, 0.6) == dict.fromkeys(rejection.OUTCOMES.values(), 1)
+    assert rejection.separation(kinds, scores) == 0.75
+    # 0.1 to 0.5 keeps both right answers, 0.7 to 0.9 rejects both impossible ones: a tie, the wider one wins.
+    assert rejection.choose(kinds, scores) == (3, 0.1, 0.5)
 
 
 def test_the_index_keeps_the_picture_of_every_frame(tmp_path):
@@ -299,6 +386,8 @@ def test_bad_inputs_are_rejected(tmp_path):
         load_queries(str(tmp_path / "q.json"))
     with pytest.raises(ValueError, match="shortlist"):
         cmd_search(argparse.Namespace(shortlist=0))
+    with pytest.raises(ValueError, match="min-score"):  # 61 would silently reject every question
+        cmd_search(argparse.Namespace(shortlist=20, min_score=61))
 
 
 def test_cli_reports_a_missing_index_without_a_traceback(tmp_path):

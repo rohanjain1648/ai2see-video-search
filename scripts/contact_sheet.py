@@ -2,6 +2,9 @@
 
     python scripts/contact_sheet.py --videos videos --queries queries.json \
         --answers answers.json --out results/contact_sheet.jpg
+
+NOT_FOUND answers name no frame. With --scores, a file written by search --min-score 0, the
+best frame that was turned down is drawn in grey, so that the rejection can be checked by eye.
 """
 from __future__ import annotations
 
@@ -17,7 +20,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from videosearch.video import find_videos  # noqa: E402
 
-CELL_W, IMAGE_H, TEXT_H, COLUMNS = 800, 450, 100, 2
+CELL_W, IMAGE_H, TEXT_H, COLUMNS = 700, 394, 100, 3
 
 
 def frame_at(path: Path, time_s: float) -> tuple[float, Image.Image]:
@@ -36,21 +39,28 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     for name in ("videos", "queries", "answers", "out"):
         parser.add_argument(f"--{name}", required=True)
+    parser.add_argument("--scores")
     args = parser.parse_args()
     videos = find_videos(args.videos)
     texts = {q["id"]: q["text"] for q in json.loads(Path(args.queries).read_text(encoding="utf-8-sig"))}
     answers = json.loads(Path(args.answers).read_text(encoding="utf-8"))
+    scored = json.loads(Path(args.scores).read_text(encoding="utf-8")) if args.scores else []
+    turned_down = {a["id"]: a for a in scored}
     rows = -(-len(answers) // COLUMNS)
     sheet = Image.new("RGB", (CELL_W * COLUMNS, (IMAGE_H + TEXT_H) * rows), "white")
     draw = ImageDraw.Draw(sheet)
     for i, answer in enumerate(answers):
         x, y = i % COLUMNS * CELL_W, i // COLUMNS * (IMAGE_H + TEXT_H)
-        time_s, image = frame_at(videos[answer["video_id"]], answer["time_s"])
-        image.thumbnail((CELL_W - 10, IMAGE_H))
-        sheet.paste(image, (x + 5, y + TEXT_H))
-        draw.text((x + 8, y + 6), f"{answer['id']}   {answer['video_id']} @ {time_s:.2f} s   "
-                  f"score {answer['score']:.3f}", fill="black", font_size=28)
-        draw.text((x + 8, y + 42), "\n".join(textwrap.wrap(texts[answer["id"]], 70)),
+        found = answer["status"] == "FOUND"
+        shown = answer if found else turned_down.get(answer["id"])
+        title = f"{answer['id']}   " if found else f"{answer['id']}   NOT_FOUND   "
+        if shown:
+            time_s, image = frame_at(videos[shown["video_id"]], shown["time_s"])
+            image.thumbnail((CELL_W - 10, IMAGE_H))
+            sheet.paste(image if found else image.convert("L"), (x + 5, y + TEXT_H))
+            title += f"{shown['video_id']} @ {time_s:.2f} s   score {shown['score']:.2f}"
+        draw.text((x + 8, y + 6), title, fill="black" if found else "#b00020", font_size=26)
+        draw.text((x + 8, y + 42), "\n".join(textwrap.wrap(texts[answer["id"]], 62)),
                   fill="#444", font_size=21)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
     sheet.save(args.out, quality=88)

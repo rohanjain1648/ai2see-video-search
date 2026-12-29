@@ -1,9 +1,0 @@
-[
-  {"id": "Q14", "text": "Show a cyclist riding across the wooden floor of the gym.", "where": {}, "note": "V3 shows people walking; the only bicycle is outdoors in V2"},
-  {"id": "Q15", "text": "Show the small freestanding sign on a slim black pole beside the pale wall in the waiting room.", "where": {"V1": [[0, 60]]}, "note": "sign at the left edge, in view all minute"},
-  {"id": "Q16", "text": "Find a bright yellow school bus driving past the parked cars.", "where": {}, "note": "the buses in V2 are white coaches with blue stripes"},
-  {"id": "Q17", "text": "Show a light-colored handbag on a black bench beside a seated person wearing a light top.", "where": {"V1": [[0, 60]]}, "note": "tan bag beside the person in the light gray hoodie"},
-  {"id": "Q18", "text": "Find a person in the locker-lined hallway wearing a bright yellow motorcycle helmet.", "where": {}, "note": "nobody in V4 wears a helmet"},
-  {"id": "Q19", "text": "Show an exchange across the snack table as the customer in dark sunglasses reaches toward the seller.", "where": {"V4": [[50.7, 51.9]]}, "note": "arm stretched out from 50.8 s, hands meet at 51.4 s, arm back at 52.0 s"},
-  {"id": "Q20", "text": "Find a red bicycle parked beside the pink bench in the waiting room.", "where": {}, "note": "a dark bag stands beside the pink bench; there is no bicycle in V1"}
-]
