@@ -3,7 +3,7 @@
 A second model now re-reads the 20 best frames of each search and puts them in a new order. It fixes two of
 the four new misses and breaks none of the 13 questions. On labelled test questions the first answer is right for
 30 of 38 instead of 23, and for 28 of 34 instead of 23 on questions kept aside. The price is time:
-3 to 6 seconds per question on a laptop GPU instead of milliseconds.
+3 to 8 seconds per question on a laptop GPU instead of milliseconds.
 
 ## Before and after
 
@@ -68,7 +68,7 @@ The left column is copied from commit `3b11f75`, made before the second model wa
 | **E06, D05 and D13** stay wrong. Their right frames are ranked 52, 30 and 69, so the second model never sees them. | Yes, all three |
 | **Q01-Q09** stay right. The risk is small things, such as the hydrant in Q07, if the second model sees less detail than the crops did. | Yes, after one fix (see Regressions) |
 | **If the explanation is right**, hiding the jacket on the chair will barely change the second model's score. | Yes: -0.2, against -3.3 for the first model |
-| **Cost:** from 7 ms to more than a second per question, about 2 GB more GPU memory, and a 1.7 GB download. | 3 to 6 s, 0.8 GB more, 1.7 GB |
+| **Cost:** from 7 ms to more than a second per question, about 2 GB more GPU memory, and a 1.7 GB download. | 3 to 8 s, 0.8 GB more, 1.7 GB |
 
 **Why Q12 failed.** The answer, 54.0 s, shows the right person with an outstretched arm, but the arm goes to a
 bin beside the table. The real reach, 42.4 to 51.4 s, is ranked lower: the person faces the camera there, and the
@@ -123,7 +123,7 @@ The gain holds on the questions kept aside: 15 percentage points, with a 95% int
 
 | | Before | After |
 |---|---|---|
-| Time per question (median) | 7 ms; 28 ms when the laptop slows down | 3.2 s; 5.9 s when it slows down |
+| Time per question (median) | 7 ms; 28 ms when the laptop slows down | 3.2 s; up to 7.5 s when it slows down |
 | Peak GPU memory in search | 0.5 GB | 1.4 GB |
 | Peak main memory reserved by search | 4.5 GB | 4.3 GB |
 | Loading models before the first question | 18 s | 13 s |
@@ -132,8 +132,8 @@ The gain holds on the questions kept aside: 15 percentage points, with a 95% int
 | Model download | 1.5 GB | 3.2 GB |
 
 RTX 4050 Laptop. It slows down when hot or on battery: the 38 test questions took 3.2 s each, but the run that
-wrote the committed answers took 5.9 s (`results/checkpoint2/search.json`). The pictures are stored so that search
-does not need the videos.
+wrote the committed answers took 5.9 s (`results/checkpoint2/search.json`) and a repeat on battery 7.5 s. The
+pictures are stored so that search does not need the videos.
 
 The first working version reserved 5.6 GB and sometimes ran out of memory on this laptop. Copying weights in small
 pieces, dropping the first tokenizer and scoring five crops at a time instead of ten saved 0.8 GB. Leaving each

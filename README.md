@@ -30,7 +30,7 @@ On Windows, PyPI's torch is CPU-only. For an NVIDIA GPU, install the CUDA build 
 | Second model: re-orders the best 20 | Qwen3.5-0.8B | off |
 | Right answers to the 13 questions | 11 | 9 |
 | Free GPU memory needed | about 2 GB | none |
-| Time per question, measured on a laptop | 3 to 6 s | 0.04 s |
+| Time per question, measured on a laptop | 3 to 8 s | 0.04 s |
 
 Without a GPU, `--rerank` still turns the second model on, but it took 143 s for one question and 4.3 GB of memory
 on this laptop, for 10 right answers instead of 9.
