@@ -4,7 +4,7 @@
         --answers answers.json --out results/contact_sheet.jpg
 
 NOT_FOUND answers name no frame. With --scores, a file written by search --min-score 0, the
-best frame that was turned down is drawn in grey, so that the rejection can be checked by eye.
+best frame that was turned down is drawn with a red border, so that the rejection can be checked by eye.
 """
 from __future__ import annotations
 
@@ -15,12 +15,13 @@ import textwrap
 from pathlib import Path
 
 import av
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from videosearch.video import find_videos  # noqa: E402
 
 CELL_W, IMAGE_H, TEXT_H, COLUMNS = 700, 394, 100, 3
+BORDER, RED = 8, "#b00020"
 
 
 def frame_at(path: Path, time_s: float) -> tuple[float, Image.Image]:
@@ -57,9 +58,11 @@ def main() -> None:
         if shown:
             time_s, image = frame_at(videos[shown["video_id"]], shown["time_s"])
             image.thumbnail((CELL_W - 10, IMAGE_H))
-            sheet.paste(image if found else image.convert("L"), (x + 5, y + TEXT_H))
+            if not found:
+                image = ImageOps.expand(ImageOps.crop(image, BORDER), BORDER, RED)
+            sheet.paste(image, (x + 5, y + TEXT_H))
             title += f"{shown['video_id']} @ {time_s:.2f} s   score {shown['score']:.2f}"
-        draw.text((x + 8, y + 6), title, fill="black" if found else "#b00020", font_size=26)
+        draw.text((x + 8, y + 6), title, fill="black" if found else RED, font_size=26)
         draw.text((x + 8, y + 42), "\n".join(textwrap.wrap(texts[answer["id"]], 62)),
                   fill="#444", font_size=21)
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)

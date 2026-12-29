@@ -1,5 +1,14 @@
 # Changelog
 
+## Checkpoint 3
+
+- `search` can answer `{"id": ..., "status": "NOT_FOUND"}`. The second model looks at the winning frame once more
+  and has to confirm it. This also runs without an NVIDIA GPU, which now needs the second model's 1.7 GB of
+  weights too. `search --no-check` gives the checkpoint 2 answers.
+- `score` is now the second model's probability of "yes" in this check. `--min-score` changes the threshold.
+- `scripts/rejection.py` chooses a threshold and counts kept and rejected answers. The contact sheet can show the
+  frames that were turned down.
+
 ## Checkpoint 2
 
 - A second model (Qwen3.5-0.8B) re-orders the best 20 frames of each search. It is on by default with an

@@ -1,3 +1,134 @@
+# Notes: checkpoint 3
+
+Search can now answer `NOT_FOUND`. It picks its best frame exactly as before, then shows that one frame to the second
+model again and asks whether the event is really there. On the 20 questions, 16 answers are right instead of 13: all
+four impossible requests are rejected and one genuine match is lost. On 66 questions kept aside, all 32 impossible
+requests are rejected, but 7 of 28 genuine matches are lost.
+
+## The rule
+
+1. Find the best frame as at checkpoint 2.
+2. Show the second model the whole picture and the crop that matched, side by side. Ask whether they show the
+   question, yes or no.
+3. `score` is its probability of yes. Below **0.61** the answer is `NOT_FOUND`.
+
+The rule cannot change which frame is chosen, only turn it down. `search --no-check` switches it off, and then all 20
+answers equal the ones saved before this change.
+
+**Why not the similarity?** Some frame is always the most similar one, even when no video shows the event. A right
+answer had a higher similarity than an impossible question in only 61% of pairs, where 50% is chance.
+
+**A before/after clause is left out of the check**, because one picture cannot show what came earlier. With the
+clause, three genuine questions scored 0.62 to 0.71, close to the threshold; without it, 0.97 or more. The price: a
+false detail inside such a clause is not noticed.
+
+## How it was chosen
+
+**Calibration subset:** [`eval/cp3_calibration.json`](eval/cp3_calibration.json), 61 questions on V1-V4. 25 are genuine ones from checkpoint 2. 36 are
+impossible and were written for this checkpoint: 25 near misses with one wrong detail, such as a green bench where the
+bench is pink, and 11 about things that never appear. None of the 20 supplied questions is in it. For 6 genuine questions
+the best frame is wrong, so keeping and rejecting it are both mistakes. The choice was made on the other 55.
+
+| Signal | Right answer above impossible | Best result on the 55 | Threshold |
+|---|---|---|---|
+| Similarity of the first model | 61% of pairs | 38 right of its 50; rejecting everything gives 36 | |
+| Checkpoint 2 score: crop and whole picture judged one by one | 97% | 52 right: 3 genuine matches lost, no false match | 0.81 |
+| **Both shown together (used)** | **99%** | 52 right: no genuine match lost, 3 false matches | **0.61** |
+
+The last two are close. Showing both together won because it lost no genuine match, and because it also works without
+a GPU, where nothing is re-ordered.
+
+**Threshold.** The procedure was fixed first: take the threshold with the most right decisions, and the middle if a
+range is equally good. That range was 0.600 to 0.624. `scripts/rejection.py --choose` repeats the choice without a model.
+
+**Tried and dropped,** on the first 50 of these questions: a stricter prompt, "all, some or none of the details", a
+rating from 1 to 5, and checking each phrase alone. All separated worse. Asked about one phrase, the model even
+confirmed the green bench.
+
+The rule was committed (`67db6db`) before the 20 questions or the questions kept aside were scored with it.
+
+## All 20 questions
+
+| Question | In the footage | Checkpoint 2 | Checkpoint 3 | Score |
+|---|---|---|---|---|
+| Q01-Q06, Q08-Q11, Q15, Q17 | yes | right | right, same frames | 0.69 to 0.99 |
+| Q07 small red hydrant | V2, the whole minute | V2 16 s, right | **`NOT_FOUND`, genuine match lost** | 0.52 |
+| Q12 reaching for the drinks | V3, 42.4 to 51.4 s | V3 54 s, wrong | the same, wrong | 0.78 |
+| Q13 getting up | V4, 10 s | V4 13 s, wrong | the same, wrong | 0.87 |
+| Q19 exchange over the table | V4, 50.7 to 51.9 s | V4 42 s, wrong | `NOT_FOUND`, still a miss | 0.52 |
+| Q14 cyclist in the gym | no, only outdoors in V2 | V3 43 s, false match | **`NOT_FOUND`, right** | 0.01 |
+| Q16 yellow school bus | no, the buses are white | V2 59 s, false match | **`NOT_FOUND`, right** | 0.06 |
+| Q18 yellow helmet | no, nobody wears one | V4 55 s, false match | **`NOT_FOUND`, right** | 0.02 |
+| Q20 red bicycle by the pink bench | no, a dark bag stands there | V1 52 s, false match | **`NOT_FOUND`, right** | 0.08 |
+| **Right** | | **13 of 20** | **16 of 20** | |
+
+Full answers: [before](results/checkpoint3/baseline_answers.json), [after](answers.json), [scores of all 20](results/checkpoint3/queries.json).
+The [contact sheet](results/contact_sheet.jpg) shows the frame behind each answer; rejected frames have a red border.
+
+**The lost match, Q07.** The second model accepts the crop alone (0.93), where the hydrant is small but clear. In the
+whole picture it is a few dark pixels above a parked car, and the model says no (0.22). Shown together they reach 0.52.
+A threshold of 0.5 would have saved Q07, but that would be tuning on the questions used for testing.
+
+## Questions kept aside
+
+[`eval/cp3_test.json`](eval/cp3_test.json): 66 questions about V1-V4 and six other MEVA clips, scored after the rule was frozen. 34 are genuine
+ones from checkpoint 2; 32 are impossible, 24 of them near misses.
+
+| | Always answer | With the rule |
+|---|---|---|
+| Right answers | 28 | 21 |
+| Genuine matches lost | 0 | **7** |
+| Wrong moment shown | 6 | 4 |
+| Wrong moment rejected | 0 | 2 |
+| False matches | 32 | **0** |
+| **Right in all** | **28 of 66** | **53 of 66** |
+
+Losing 7 of 28 genuine matches (25%, 95% interval 11% to 45%) is much worse than on the calibration questions, where
+none was lost. The threshold is not the reason: chosen with hindsight on this set, it would be the same. The checkpoint 2
+score, with its own threshold of 0.81, would lose 10 and get 50 of 66 right. But it separates the two kinds slightly better
+here (97% of pairs against 94%), so which of the two signals is better remains open.
+
+What gets lost is mostly small: a hydrant, a dumpster, two backpacks, a sheet of paper on a door, newspapers on the
+floor, a handshake. For six of the seven the second model was not convinced by the crop alone either (at most 0.64). The
+first model had found them. A model that sees small things better would help more than another threshold.
+
+## Without a GPU
+
+CLIP picks the frame and the second model checks only that one, which takes 13 s per question instead of 0.05 s. The
+same threshold keeps all 13 right answers of the calibration questions and rejects 34 of 36 impossible ones. On the 20
+questions 13 answers are right, instead of 10 when always answering
+([scores](results/checkpoint3/cpu_queries.json), computed on the GPU to save time; four questions repeated on the CPU
+gave the same answers).
+
+## Cost
+
+| | Checkpoint 2 | Checkpoint 3 |
+|---|---|---|
+| Time per question with a GPU (median) | 3.3 s | 3.8 s |
+| Time per question without | 0.05 s | 13 s |
+| Peak GPU memory in search | 1.4 GB | 1.4 GB |
+| Peak main memory reserved by search, with / without a GPU | 4.0 GB / 1.5 GB | 4.0 GB / 4.4 GB |
+| Model download without a GPU | 0.6 GB | 2.3 GB |
+
+Both versions were timed one after the other on the same laptop, on mains power.
+
+## Where it still fails
+
+- **Small things** are rejected too often, see above.
+- **Right things in the wrong place.** The three false matches on the calibration questions are a backpack on the wrong
+  bench, a person placed at the ATM and a person placed on the bleachers.
+- **A wrong moment can pass.** Q12 and Q13 look right in a single picture; only the movement would show the mistake.
+- **`NOT_FOUND` does not say why.** The event may be absent, too small to confirm, or missed by the search (Q19).
+
+## Limits of these numbers
+
+- The impossible questions and all labels were written by the coding agent. The evaluator's near misses may be harder.
+- Rejecting 32 of 32 is still compatible with a true rate of 89%, and four impossible supplied questions say even less.
+- Rounding moves the second model's scores by about 0.14 log-odds, or 0.03 near the threshold. None of the 20 is that
+  close: the nearest are Q11 (0.69), Q07 and Q19 (0.52).
+
+---
+
 # Notes: checkpoint 2
 
 A second model now re-reads the 20 best frames of each search and puts them in a new order. It fixes two of
@@ -21,7 +152,7 @@ right, red is wrong, and `#14 > #1` means that the frame moved from place 14 to 
 
 ![Ranked frames before and after, Q10 to Q13](results/checkpoint2/before_after.jpg)
 
-Full answers: [before](results/checkpoint2/baseline_answers.json), [after](answers.json).
+Full answers: [before](results/checkpoint2/baseline_answers.json), [after](results/checkpoint3/baseline_answers.json) (the first 13).
 
 ## The miss: Q11
 

@@ -26,3 +26,17 @@ had counted that moment, in favour of its own result.
 **Decision.** Correct the label and count Q12 as a miss, before the design was frozen and before any result on the
 questions kept aside was looked at. A later repeat with a different batch size also turned Q13 from right to
 wrong. The batch size was not switched back to win it; the notes report how far rounding moves the scores.
+
+## Checkpoint 3
+
+**Instruction.** Save the old results, then add a way to answer `NOT_FOUND`. Choose it on labelled questions and test
+it once on questions kept aside.
+
+**Check.** On the calibration questions the rule looked almost perfect: no genuine match lost, 33 of 36 impossible
+questions rejected. The agent did not stop there and scored the questions kept aside, which had played no part in any
+choice. All 32 impossible ones were rejected, but 7 of 28 genuine matches were lost.
+
+**Decision.** Keep the rule and report the loss. A lower threshold would have saved Q07 but does no better on the
+questions kept aside, and changing the rule after seeing them would turn the test into another calibration. The lost
+matches are mostly small things that the second model does not recognise, so that is what to improve next, measured on
+new questions.
