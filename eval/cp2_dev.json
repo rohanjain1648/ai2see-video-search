@@ -28,7 +28,7 @@
   {"id": "Q09", "text": "Find the orange snack packets on a folding table near lockers.", "where": {"V4": [[0, 60]]}},
   {"id": "Q10", "text": "Show a person in a red top standing on the wooden gym floor to the left of the entire block of chairs.", "where": {"V3": [[0, 12.6]]}},
   {"id": "Q11", "text": "Find a person in a black jacket, green shoes and a high bun bending over a bag on the floor.", "where": {"V4": [[26, 35.3]]}},
-  {"id": "Q12", "text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers.", "where": {"V3": [[42.4, 51.4], [53.4, 54.3]]}},
+  {"id": "Q12", "text": "Find someone in light blue reaching toward the drinks on the table next to the gym bleachers.", "where": {"V3": [[42.4, 51.4]]}},
   {"id": "Q13", "text": "Find a person in a blue shirt getting up from the chair behind the snack table.", "where": {"V4": [[9.2, 10.1]]}},
   {"id": "E01", "text": "Find a man pointing with an outstretched arm over the snack table.", "where": {"V4": [[12.6, 14.1]]}},
   {"id": "E02", "text": "Show a woman in a plaid scarf walking down the hallway toward the snack table.", "where": {"V4": [[35, 43]]}},

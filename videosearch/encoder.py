@@ -8,6 +8,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from .weights import load_pretrained
+
 
 @dataclass(frozen=True)
 class ModelSpec:
@@ -18,16 +20,17 @@ class ModelSpec:
     std: tuple[float, float, float]
     max_text_tokens: int
     lowercase: bool
+    logit_scale: float  # learned with the weights: turns cosine similarity into log-odds
 
 
 # Revisions are pinned so that an index can always be rebuilt with the same weights.
 MODELS = {
     "siglip2-b16-384": ModelSpec(
         "google/siglip2-base-patch16-384", "f775b65a79762255128c981547af89addcfe0f88",
-        384, (0.5, 0.5, 0.5), (0.5, 0.5, 0.5), 64, True),
+        384, (0.5, 0.5, 0.5), (0.5, 0.5, 0.5), 64, True, 112.846),
     "clip-b32": ModelSpec(
         "openai/clip-vit-base-patch32", "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
-        224, (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711), 77, False),
+        224, (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711), 77, False, 100.0),
 }
 
 
@@ -59,6 +62,9 @@ class Encoder:
         from transformers.utils import logging
         logging.disable_progress_bar()
         logging.set_verbosity_error()  # else it lists every weight of the tower we leave out
+        if not self.name.startswith("clip"):  # the pinned CLIP revision has no .safetensors file
+            return load_pretrained(model_class, self.spec.repo, self.spec.revision, "model.safetensors",
+                                   self.device, self.dtype)
         model, info = model_class.from_pretrained(
             self.spec.repo, revision=self.spec.revision, dtype=self.dtype, output_loading_info=True)
         if info["missing_keys"]:  # these would silently stay random
@@ -89,6 +95,13 @@ class Encoder:
     def load(self, tower: str) -> None:
         """Load now ("image" or "text") so that later timings exclude it."""
         getattr(self, f"{tower}_tower")
+
+    def unload(self) -> None:
+        """Give the memory of any loaded tower back."""
+        for tower in ("image_tower", "text_tower"):
+            self.__dict__.pop(tower, None)
+        if self.device.startswith("cuda"):
+            torch.cuda.empty_cache()
 
     @staticmethod
     def _unit(features: torch.Tensor) -> np.ndarray:
