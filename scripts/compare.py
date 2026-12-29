@@ -1,4 +1,4 @@
-"""Summarise the saved ablations and bootstrap the differences between settings.
+"""Checkpoint 1: summarise the saved ablations and bootstrap the differences between settings.
 
     python scripts/compare.py
 

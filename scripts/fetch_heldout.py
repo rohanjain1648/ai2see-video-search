@@ -1,4 +1,4 @@
-"""Rebuild the four held-out clips from public MEVA footage (needs ffmpeg on PATH).
+"""Rebuild the held-out clips from public MEVA footage (needs ffmpeg on PATH).
 
     python scripts/fetch_heldout.py
 

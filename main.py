@@ -47,6 +47,8 @@ def cmd_index(args) -> None:
 
 def cmd_search(args) -> None:
     from videosearch.index import Index
+    if args.shortlist < 1:
+        raise ValueError("--shortlist must be at least 1")
     queries = load_queries(args.queries)
     started = time.perf_counter()
     index = Index.load(args.index)
@@ -122,11 +124,11 @@ def main() -> None:
         args.run(args)
     except (FileNotFoundError, ValueError) as error:
         sys.exit(f"error: {error}")
-    except RuntimeError as error:
-        if "out of memory" not in str(error):
+    except (RuntimeError, MemoryError) as error:
+        if isinstance(error, RuntimeError) and "out of memory" not in str(error):
             raise
-        sys.exit("error: out of GPU memory. Close other programs that use the GPU, or run search with "
-                 "--no-rerank, which needs less but is less accurate.")
+        sys.exit("error: out of memory. Close other programs, or run search with --no-rerank, which "
+                 "needs much less memory but is less accurate.")
 
 
 if __name__ == "__main__":

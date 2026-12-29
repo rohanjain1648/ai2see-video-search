@@ -1,4 +1,5 @@
 """Fast tests: no model download, no GPU, no assessment footage."""
+import argparse
 import json
 import subprocess
 import sys
@@ -12,7 +13,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from main import load_queries  # noqa: E402
+from main import cmd_search, load_queries  # noqa: E402
 from videosearch.index import Index, build  # noqa: E402
 from videosearch.rerank import fit, rerank, to_patches  # noqa: E402
 from videosearch.text import drop_command, main_event  # noqa: E402
@@ -211,10 +212,11 @@ def test_weights_are_read_as_stored_and_a_missing_one_is_an_error(tmp_path):
     source = torch.nn.Linear(3, 2)
     save_file({"weight": source.weight.data.contiguous(), "bias": source.bias.data.to(torch.bfloat16), "unused": torch.ones(5)},
               tmp_path / "m.safetensors")
-    target = torch.nn.Linear(3, 2)
-    read_weights(target, tmp_path / "m.safetensors")
-    assert torch.equal(target.weight, source.weight)
-    assert torch.equal(target.bias, source.bias.to(torch.bfloat16).float())
+    for piece in (2 ** 24, 4, 1):  # numbers copied at a time: all at once, in part, or fewer than one row
+        target = torch.nn.Linear(3, 2)
+        read_weights(target, tmp_path / "m.safetensors", piece)
+        assert torch.equal(target.weight, source.weight)
+        assert torch.equal(target.bias, source.bias.to(torch.bfloat16).float())
     save_file({"weight": source.weight.data.contiguous()}, tmp_path / "broken.safetensors")
     with pytest.raises(RuntimeError, match="bias"):
         read_weights(target, tmp_path / "broken.safetensors")
@@ -261,6 +263,8 @@ def test_bad_inputs_are_rejected(tmp_path):
     (tmp_path / "q.json").write_text(json.dumps([{"id": "x"}]))
     with pytest.raises(ValueError):
         load_queries(str(tmp_path / "q.json"))
+    with pytest.raises(ValueError, match="shortlist"):
+        cmd_search(argparse.Namespace(shortlist=0))
 
 
 def test_cli_reports_a_missing_index_without_a_traceback(tmp_path):

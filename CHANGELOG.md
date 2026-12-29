@@ -1,5 +1,15 @@
 # Changelog
 
+## Checkpoint 2
+
+- A second model (Qwen3.5-0.8B) re-orders the best 20 frames of each search. It is on by default with an
+  NVIDIA GPU. `search --no-rerank` gives the checkpoint 1 answers.
+- `score` is now the second model's probability of "yes". With `--no-rerank` it is still the cosine similarity.
+- The index also keeps a JPEG of every sampled frame. Its format changed, so older indexes must be rebuilt.
+- Model files are read in small pieces. On Windows this needs 1.4 GB less memory, and the vectors are
+  identical.
+- Fixed: `scripts/evaluate.py` could reuse old vectors after the videos in a folder had changed.
+
 ## Checkpoint 1
 
 - `index` and `search` commands with a saved index.

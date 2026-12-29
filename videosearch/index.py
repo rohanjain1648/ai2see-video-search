@@ -101,7 +101,7 @@ class Index:
         """The stored RGB picture of each frame."""
         with zipfile.ZipFile(self.folder / PICTURES) as archive:
             files = [archive.read(picture_name(f.video_id, f.time_s)) for f in frames]
-        with ThreadPoolExecutor() as pool:
+        with ThreadPoolExecutor(4) as pool:  # each picture briefly needs 10 MB
             return list(pool.map(lambda data: np.asarray(Image.open(io.BytesIO(data))), files))
 
     def crop(self, picture: np.ndarray, frame: Frame) -> np.ndarray:

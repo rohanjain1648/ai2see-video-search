@@ -1,4 +1,4 @@
-"""Compare model, views, frame rate and query text on hand-labelled queries.
+"""Checkpoint 1: compare model, views, frame rate and query text on hand-labelled queries.
 
     python scripts/evaluate.py --model siglip2-b16-384 --out results/ablation_siglip2.json
     python scripts/evaluate.py --model siglip2-b16-384 --out results/heldout_siglip2.json \
@@ -26,8 +26,9 @@ sys.path.insert(0, str(ROOT))
 import numpy as np  # noqa: E402
 
 from videosearch.encoder import MODELS, Encoder  # noqa: E402
-from videosearch.index import Index, build  # noqa: E402
+from videosearch.index import FORMAT_VERSION, Index, build  # noqa: E402
 from videosearch.text import drop_command, main_event  # noqa: E402
+from videosearch.video import find_videos  # noqa: E402
 
 VIEWS = {
     "full frame": lambda s: s[:, 0],
@@ -40,6 +41,17 @@ TEXTS = {
     "main event": main_event,
     "both": lambda text: drop_command(main_event(text)),
 }
+
+
+def cached_index(folder: str, encoder: Encoder, fps: float) -> Index:
+    """Index a folder once, and again if its videos or the index format have changed."""
+    cache = ROOT / "indexes" / f"eval_{encoder.name}_{Path(folder).name}_{fps:g}fps"
+    if (cache / "meta.json").exists():
+        meta = json.loads((cache / "meta.json").read_text(encoding="utf-8"))
+        if (meta["format_version"], [v["id"] for v in meta["videos"]]) == (FORMAT_VERSION, list(find_videos(folder))):
+            return Index.load(cache)
+    build(folder, cache, encoder, fps=fps, tiles=True).save()
+    return Index.load(cache)
 
 
 def average_precision(scores: np.ndarray, good: np.ndarray) -> float:
@@ -60,10 +72,7 @@ def main() -> None:
     encoder = Encoder(args.model)
     embeddings, times, ids = [], [], []
     for folder in args.videos:
-        cache = ROOT / "indexes" / f"eval_{args.model}_{Path(folder).name}_{args.fps:g}fps"
-        if not (cache / "meta.json").exists():
-            build(folder, encoder, fps=args.fps, tiles=True).save(cache)
-        index = Index.load(cache)
+        index = cached_index(folder, encoder, args.fps)
         views = int(index.view.max()) + 1
         embeddings.append(index.embeddings.reshape(-1, views, index.embeddings.shape[1]))
         times.append(index.time_s[::views])

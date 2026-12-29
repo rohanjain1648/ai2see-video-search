@@ -97,9 +97,9 @@ class Encoder:
         getattr(self, f"{tower}_tower")
 
     def unload(self) -> None:
-        """Give the memory of any loaded tower back."""
-        for tower in ("image_tower", "text_tower"):
-            self.__dict__.pop(tower, None)
+        """Give back the memory of everything that was loaded on first use."""
+        for part in ("image_tower", "text_tower", "tokenizer"):
+            self.__dict__.pop(part, None)
         if self.device.startswith("cuda"):
             torch.cuda.empty_cache()
 

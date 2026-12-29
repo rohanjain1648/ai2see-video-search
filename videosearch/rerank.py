@@ -23,6 +23,7 @@ PROMPT = ("<|im_start|>user\n<|vision_start|>{image}<|vision_end|>"
           "<|im_start|>assistant\n<think>\n\n</think>\n\n")
 SHORTLIST, FINALISTS = 20, 5
 CROP_PIXELS, SCENE_PIXELS = 512 * 512, 960 * 544
+BATCH_PIXELS = 5 * CROP_PIXELS  # ten crops at a time are 4% faster but need 220 MB more
 PATCH, MERGE = 16, 2  # the model sees 16-pixel patches, joined 2 x 2 into one token
 
 
@@ -62,6 +63,8 @@ class Judge:
         self.device, self.name = device, REPO
         dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
         self.model = load_pretrained(Qwen3_5ForConditionalGeneration, REPO, REVISION, WEIGHTS, device, dtype)
+        if device.startswith("cuda"):
+            torch.cuda.empty_cache()  # building the model briefly holds its word table twice
         self.tokenizer = AutoTokenizer.from_pretrained(REPO, revision=REVISION)
         self.yes, self.no = ([self.tokenizer.encode(word, add_special_tokens=False)[0] for word in words]
                              for words in (("Yes", "yes"), ("No", "no")))
@@ -72,7 +75,7 @@ class Judge:
         sizes = [fit(p.shape[1], p.shape[0], pixels) for p in pictures]
         for size in sorted(set(sizes)):  # pictures of one size have equally long prompts: no padding
             members = [i for i, s in enumerate(sizes) if s == size]
-            step = max(1, 10 * CROP_PIXELS // (size[0] * size[1]))
+            step = max(1, BATCH_PIXELS // (size[0] * size[1]))
             for start in range(0, len(members), step):
                 part = members[start:start + step]
                 odds[part] = self._batch(question, [pictures[i] for i in part], size)
