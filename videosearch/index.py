@@ -7,7 +7,9 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
+import av
 import numpy as np
+import torch
 
 from .video import find_videos, sample_frames, view_boxes
 
@@ -56,27 +58,39 @@ class Index:
 
 
 def build(videos_dir, encoder, fps: float, tiles: bool, batch_size: int = 32) -> Index:
+    """Embed every video once. A damaged file costs its own frames, not the whole run."""
     started = time.perf_counter()
     vectors, video_col, time_col, view_col, videos = [], [], [], [], []
     for video_id, path in find_videos(videos_dir).items():
-        position, frames, pending, waiting = len(videos), 0, [], 0
-        for time_s, frame in sample_frames(path, fps):
-            boxes = view_boxes(frame.shape[1], frame.shape[0], tiles)
-            pending.append(encoder.views(frame, boxes))
-            waiting += len(boxes)
-            frames += 1
-            video_col += [position] * len(boxes)
-            time_col += [time_s] * len(boxes)
-            view_col += range(len(boxes))
-            if waiting >= batch_size:
-                vectors.append(_encode(encoder, pending, batch_size))
-                pending, waiting = [], 0
-        if pending:
-            vectors.append(_encode(encoder, pending, batch_size))
-        if not frames:
-            raise ValueError(f"no decodable frames in {path}")
-        videos.append({"id": video_id, "frames_indexed": frames})
-        log(f"indexed {video_id}: {frames} frames")
+        frames, pending, waiting = 0, [], 0
+
+        def flush() -> None:
+            nonlocal pending, waiting
+            if pending:
+                vectors.append(encoder.encode_views(torch.cat(pending)))
+            pending, waiting = [], 0
+
+        try:
+            for time_s, frame in sample_frames(path, fps):
+                boxes = view_boxes(frame.shape[1], frame.shape[0], tiles)
+                pending.append(encoder.views(frame, boxes))
+                waiting += len(boxes)
+                frames += 1
+                video_col += [len(videos)] * len(boxes)
+                time_col += [time_s] * len(boxes)
+                view_col += range(len(boxes))
+                if waiting >= batch_size:
+                    flush()
+        except (av.FFmpegError, IndexError) as error:  # IndexError: no video stream
+            log(f"warning: {path.name}: decoding stopped after {frames} sampled frames ({error})")
+        flush()
+        if frames:
+            videos.append({"id": video_id, "frames_indexed": frames})
+            log(f"indexed {video_id}: {frames} frames")
+        else:
+            log(f"warning: {path.name}: skipped, nothing could be decoded")
+    if not videos:
+        raise ValueError(f"no decodable video in {videos_dir}")
     meta = {"format_version": FORMAT_VERSION, "model": encoder.name, "repo": encoder.spec.repo,
             "revision": encoder.spec.revision, "device": encoder.device, "fps": fps,
             "tiles": tiles, "videos": videos,
@@ -84,9 +98,3 @@ def build(videos_dir, encoder, fps: float, tiles: bool, batch_size: int = 32) ->
             "indexing_seconds": round(time.perf_counter() - started, 2)}
     return Index(np.concatenate(vectors), np.array(video_col, np.int32),
                  np.array(time_col, np.float64), np.array(view_col, np.int16), meta)
-
-
-def _encode(encoder, pending, batch_size) -> np.ndarray:
-    import torch
-    batch = torch.cat(pending)
-    return np.concatenate([encoder.encode_views(part) for part in batch.split(batch_size)])

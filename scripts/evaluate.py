@@ -4,7 +4,7 @@
     python scripts/evaluate.py --model siglip2-b16-384 --out results/heldout_siglip2.json \
         --videos videos heldout_videos --labels eval/heldout_queries.json --fps 2
 
-Labels were made by eye from frames decoded at exact timestamps every 0.5 s, so window
+Labels were written by the coding agent from frames decoded every 0.5 s, so window
 edges are good to about 0.5 s. main.py never reads them. Each folder is embedded once per
 model at --fps with tiles and cached under indexes/; every other setting is a subset of
 those vectors, so reruns take seconds.

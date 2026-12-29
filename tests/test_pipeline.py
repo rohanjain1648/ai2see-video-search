@@ -94,6 +94,16 @@ def test_index_round_trip_finds_the_right_video_and_time(tmp_path, tiles):
     assert (answer["video_id"], answer["time_s"]) == ("light", 1.0)
 
 
+def test_a_damaged_video_does_not_stop_the_others(tmp_path):
+    (tmp_path / "bad.mp4").write_bytes(b"this is not a video" * 50)
+    with pytest.raises(ValueError, match="no decodable video"):
+        build(tmp_path, FakeEncoder(), fps=2, tiles=False)
+    write_clip(tmp_path / "good.mp4", range(0, 1001, 100))
+    index = build(tmp_path, FakeEncoder(), fps=2, tiles=False)
+    assert [v["id"] for v in index.meta["videos"]] == ["good"]
+    assert index.best(FakeEncoder.vector(25))["video_id"] == "good"
+
+
 def test_drop_command_only_drops_a_leading_command():
     assert drop_command("Find the indoor waiting area.") == "the indoor waiting area."
     assert drop_command("Show me a man who tries to find a seat") == "a man who tries to find a seat"

@@ -37,6 +37,13 @@ def pick_device(requested: str = "auto") -> str:
     return "cuda" if torch.cuda.is_available() else "cpu"
 
 
+def pick_model(requested: str, device: str) -> str:
+    """SigLIP 2 needs a GPU to be practical; without one CLIP is the default (see NOTES.md)."""
+    if requested != "auto":
+        return requested
+    return "siglip2-b16-384" if device.startswith("cuda") else "clip-b32"
+
+
 class Encoder:
     """Loads the image or text tower on first use, so each command pays for one tower."""
 
@@ -49,8 +56,14 @@ class Encoder:
         self._std = torch.tensor(self.spec.std, device=self.device).view(1, 3, 1, 1)
 
     def _load(self, model_class):
-        return model_class.from_pretrained(self.spec.repo, revision=self.spec.revision,
-                                           dtype=self.dtype).to(self.device).eval()
+        from transformers.utils import logging
+        logging.disable_progress_bar()
+        logging.set_verbosity_error()  # else it lists every weight of the tower we leave out
+        model, info = model_class.from_pretrained(
+            self.spec.repo, revision=self.spec.revision, dtype=self.dtype, output_loading_info=True)
+        if info["missing_keys"]:  # these would silently stay random
+            raise RuntimeError(f"{self.spec.repo} has no weights for {sorted(info['missing_keys'])[:5]}")
+        return model.to(self.device).eval()
 
     @cached_property
     def image_tower(self):

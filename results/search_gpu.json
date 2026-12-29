@@ -1,0 +1,8 @@
+{
+  "model": "siglip2-b16-384",
+  "device": "cuda",
+  "queries": 5,
+  "load_seconds": 16.92,
+  "warm_query_ms_median": 33.77,
+  "warm_query_ms_max": 35.16
+}

@@ -12,6 +12,6 @@
   {"id": "H11", "text": "Find a building entrance with white benches outside.", "video_id": "H3", "windows": [[0, 60]]},
   {"id": "H12", "text": "Show a white pickup truck parked next to a building.", "video_id": "H3", "windows": [[0, 60]]},
   {"id": "H13", "text": "Find a row of parked cars under a cloudy sky.", "video_id": "H4", "windows": [[0, 60]]},
-  {"id": "H14", "text": "Show a few people walking along the grass in the distance.", "video_id": "H4", "windows": [[10, 60]]},
+  {"id": "H14", "text": "Show a few people walking along the grass in the distance.", "video_id": "H4", "windows": [[0, 60]]},
   {"id": "H15", "text": "Find a red car at the end of a row of parked vehicles.", "video_id": "H4", "windows": [[0, 60]]}
 ]

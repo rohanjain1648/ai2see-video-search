@@ -4,9 +4,9 @@
   "text": "raw",
   "fps": 0.5,
   "views": "full frame",
-  "hits": 11,
-  "of": 19,
-  "mAP": 0.598,
+  "hits": 12,
+  "of": 23,
+  "mAP": 0.548,
   "detail": {
    "Q01": {
     "hit": true,
@@ -121,6 +121,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.524
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.804
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.124
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.285
    }
   }
  },
@@ -129,9 +153,9 @@
   "text": "raw",
   "fps": 0.5,
   "views": "full+tiles, max",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.688,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.624,
   "detail": {
    "Q01": {
     "hit": true,
@@ -246,6 +270,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.354
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.852
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.181
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.21
    }
   }
  },
@@ -254,9 +302,9 @@
   "text": "raw",
   "fps": 0.5,
   "views": "full+tiles, mean",
-  "hits": 11,
-  "of": 19,
-  "mAP": 0.638,
+  "hits": 12,
+  "of": 23,
+  "mAP": 0.583,
   "detail": {
    "Q01": {
     "hit": true,
@@ -371,6 +419,30 @@
     "video_id": "V2",
     "time_s": 34.0,
     "ap": 0.431
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.866
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.127
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.263
    }
   }
  },
@@ -380,8 +452,8 @@
   "fps": 1,
   "views": "full frame",
   "hits": 10,
-  "of": 19,
-  "mAP": 0.595,
+  "of": 23,
+  "mAP": 0.543,
   "detail": {
    "Q01": {
     "hit": true,
@@ -496,6 +568,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.497
+   },
+   "D12": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 12.0,
+    "ap": 0.741
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.116
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.303
    }
   }
  },
@@ -504,9 +600,9 @@
   "text": "raw",
   "fps": 1,
   "views": "full+tiles, max",
-  "hits": 11,
-  "of": 19,
-  "mAP": 0.664,
+  "hits": 12,
+  "of": 23,
+  "mAP": 0.607,
   "detail": {
    "Q01": {
     "hit": true,
@@ -621,6 +717,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.395
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 27.0,
+    "ap": 0.939
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.0,
+    "ap": 0.151
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.217
    }
   }
  },
@@ -629,9 +749,9 @@
   "text": "raw",
   "fps": 1,
   "views": "full+tiles, mean",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.661,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.602,
   "detail": {
    "Q01": {
     "hit": true,
@@ -746,6 +866,30 @@
     "video_id": "V2",
     "time_s": 35.0,
     "ap": 0.416
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.856
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.12
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.283
    }
   }
  },
@@ -754,9 +898,9 @@
   "text": "raw",
   "fps": 2,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.597,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.547,
   "detail": {
    "Q01": {
     "hit": true,
@@ -871,6 +1015,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.495
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.775
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.027
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.115
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.309
    }
   }
  },
@@ -879,9 +1047,9 @@
   "text": "raw",
   "fps": 2,
   "views": "full+tiles, max",
-  "hits": 11,
-  "of": 19,
-  "mAP": 0.66,
+  "hits": 12,
+  "of": 23,
+  "mAP": 0.601,
   "detail": {
    "Q01": {
     "hit": true,
@@ -996,6 +1164,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.388
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 28.5,
+    "ap": 0.909
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.0,
+    "ap": 0.136
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.219
    }
   }
  },
@@ -1004,9 +1196,9 @@
   "text": "raw",
   "fps": 2,
   "views": "full+tiles, mean",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.654,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.596,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1121,6 +1313,30 @@
     "video_id": "V2",
     "time_s": 35.5,
     "ap": 0.441
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.868
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.116
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.281
    }
   }
  },
@@ -1129,9 +1345,9 @@
   "text": "raw",
   "fps": 4,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.602,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.549,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1246,6 +1462,30 @@
     "video_id": "V2",
     "time_s": 33.767,
     "ap": 0.484
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.772
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.289
    }
   }
  },
@@ -1254,9 +1494,9 @@
   "text": "raw",
   "fps": 4,
   "views": "full+tiles, max",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.657,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.596,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1371,6 +1611,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.386
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.767,
+    "ap": 0.865
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.767,
+    "ap": 0.131
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.22
    }
   }
  },
@@ -1379,9 +1643,9 @@
   "text": "raw",
   "fps": 4,
   "views": "full+tiles, mean",
-  "hits": 11,
-  "of": 19,
-  "mAP": 0.653,
+  "hits": 12,
+  "of": 23,
+  "mAP": 0.594,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1496,6 +1760,30 @@
     "video_id": "V2",
     "time_s": 35.5,
     "ap": 0.438
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.843
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.767,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.267,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.269
    }
   }
  },
@@ -1504,9 +1792,9 @@
   "text": "no command",
   "fps": 0.5,
   "views": "full frame",
-  "hits": 10,
-  "of": 19,
-  "mAP": 0.582,
+  "hits": 11,
+  "of": 23,
+  "mAP": 0.538,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1621,6 +1909,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.524
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.887
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.022
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.121
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.267,
+    "ap": 0.281
    }
   }
  },
@@ -1629,9 +1941,9 @@
   "text": "no command",
   "fps": 0.5,
   "views": "full+tiles, max",
-  "hits": 13,
-  "of": 19,
-  "mAP": 0.701,
+  "hits": 14,
+  "of": 23,
+  "mAP": 0.637,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1746,6 +2058,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.354
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.862
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.176
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.264
    }
   }
  },
@@ -1754,9 +2090,9 @@
   "text": "no command",
   "fps": 0.5,
   "views": "full+tiles, mean",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.636,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.584,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1871,6 +2207,30 @@
     "video_id": "V2",
     "time_s": 34.0,
     "ap": 0.431
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.923
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.125
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.267,
+    "ap": 0.268
    }
   }
  },
@@ -1879,9 +2239,9 @@
   "text": "no command",
   "fps": 1,
   "views": "full frame",
-  "hits": 10,
-  "of": 19,
-  "mAP": 0.589,
+  "hits": 11,
+  "of": 23,
+  "mAP": 0.541,
   "detail": {
    "Q01": {
     "hit": true,
@@ -1996,6 +2356,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.497
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.0,
+    "ap": 0.839
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.022
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.0,
+    "ap": 0.112
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.284
    }
   }
  },
@@ -2004,9 +2388,9 @@
   "text": "no command",
   "fps": 1,
   "views": "full+tiles, max",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.68,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.621,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2121,6 +2505,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.395
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.898
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 0.158
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.28
    }
   }
  },
@@ -2129,9 +2537,9 @@
   "text": "no command",
   "fps": 1,
   "views": "full+tiles, mean",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.657,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.6,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2246,6 +2654,30 @@
     "video_id": "V2",
     "time_s": 35.0,
     "ap": 0.416
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.891
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.117
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.278
    }
   }
  },
@@ -2254,9 +2686,9 @@
   "text": "no command",
   "fps": 2,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.599,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.55,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2371,6 +2803,30 @@
     "video_id": "V2",
     "time_s": 32.0,
     "ap": 0.495
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.856
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.111
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.276
    }
   }
  },
@@ -2379,9 +2835,9 @@
   "text": "no command",
   "fps": 2,
   "views": "full+tiles, max",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.68,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.62,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2496,6 +2952,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.388
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.888
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.5,
+    "ap": 0.136
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.284
    }
   }
  },
@@ -2504,9 +2984,9 @@
   "text": "no command",
   "fps": 2,
   "views": "full+tiles, mean",
-  "hits": 13,
-  "of": 19,
-  "mAP": 0.66,
+  "hits": 14,
+  "of": 23,
+  "mAP": 0.602,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2621,6 +3101,30 @@
     "video_id": "V2",
     "time_s": 35.5,
     "ap": 0.441
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.901
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.282
    }
   }
  },
@@ -2629,9 +3133,9 @@
   "text": "no command",
   "fps": 4,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.604,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.553,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2746,6 +3250,30 @@
     "video_id": "V2",
     "time_s": 33.767,
     "ap": 0.484
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.852
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.021
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.109
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.266
    }
   }
  },
@@ -2754,9 +3282,9 @@
   "text": "no command",
   "fps": 4,
   "views": "full+tiles, max",
-  "hits": 13,
-  "of": 19,
-  "mAP": 0.675,
+  "hits": 14,
+  "of": 23,
+  "mAP": 0.615,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2871,6 +3399,30 @@
     "video_id": "V2",
     "time_s": 38.0,
     "ap": 0.386
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.864
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.138
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.296
    }
   }
  },
@@ -2879,9 +3431,9 @@
   "text": "no command",
   "fps": 4,
   "views": "full+tiles, mean",
-  "hits": 13,
-  "of": 19,
-  "mAP": 0.666,
+  "hits": 14,
+  "of": 23,
+  "mAP": 0.607,
   "detail": {
    "Q01": {
     "hit": true,
@@ -2996,6 +3548,30 @@
     "video_id": "V2",
     "time_s": 35.5,
     "ap": 0.438
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.894
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.767,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.111
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.274
    }
   }
  },
@@ -3004,9 +3580,9 @@
   "text": "main event",
   "fps": 0.5,
   "views": "full frame",
-  "hits": 13,
-  "of": 19,
-  "mAP": 0.668,
+  "hits": 14,
+  "of": 23,
+  "mAP": 0.606,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3121,6 +3697,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.972
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.804
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.124
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.267,
+    "ap": 0.285
    }
   }
  },
@@ -3129,9 +3729,9 @@
   "text": "main event",
   "fps": 0.5,
   "views": "full+tiles, max",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.782,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.702,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3246,6 +3846,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.972
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 28.267,
+    "ap": 0.852
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.181
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.21
    }
   }
  },
@@ -3254,9 +3878,9 @@
   "text": "main event",
   "fps": 0.5,
   "views": "full+tiles, mean",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.728,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.657,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3371,6 +3995,30 @@
     "video_id": "V2",
     "time_s": 50.0,
     "ap": 0.945
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.866
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.127
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.263
    }
   }
  },
@@ -3380,8 +4028,8 @@
   "fps": 1,
   "views": "full frame",
   "hits": 12,
-  "of": 19,
-  "mAP": 0.669,
+  "of": 23,
+  "mAP": 0.604,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3496,6 +4144,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.974
+   },
+   "D12": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 12.0,
+    "ap": 0.741
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.116
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.303
    }
   }
  },
@@ -3504,9 +4176,9 @@
   "text": "main event",
   "fps": 1,
   "views": "full+tiles, max",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.758,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.684,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3621,6 +4293,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.969
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 27.0,
+    "ap": 0.939
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.0,
+    "ap": 0.151
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.217
    }
   }
  },
@@ -3629,9 +4325,9 @@
   "text": "main event",
   "fps": 1,
   "views": "full+tiles, mean",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.758,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.682,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3746,6 +4442,30 @@
     "video_id": "V2",
     "time_s": 49.0,
     "ap": 0.975
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.856
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.12
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.283
    }
   }
  },
@@ -3754,9 +4474,9 @@
   "text": "main event",
   "fps": 2,
   "views": "full frame",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.675,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.611,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3871,6 +4591,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.986
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.775
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.027
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.115
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.309
    }
   }
  },
@@ -3879,9 +4623,9 @@
   "text": "main event",
   "fps": 2,
   "views": "full+tiles, max",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.758,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.682,
   "detail": {
    "Q01": {
     "hit": true,
@@ -3996,6 +4740,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.983
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 28.5,
+    "ap": 0.909
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.0,
+    "ap": 0.136
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.219
    }
   }
  },
@@ -4004,9 +4772,9 @@
   "text": "main event",
   "fps": 2,
   "views": "full+tiles, mean",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.753,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.678,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4121,6 +4889,30 @@
     "video_id": "V2",
     "time_s": 49.0,
     "ap": 0.991
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.868
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.116
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.281
    }
   }
  },
@@ -4129,9 +4921,9 @@
   "text": "main event",
   "fps": 4,
   "views": "full frame",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.683,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.616,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4246,6 +5038,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.983
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.772
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.5,
+    "ap": 0.289
    }
   }
  },
@@ -4254,9 +5070,9 @@
   "text": "main event",
   "fps": 4,
   "views": "full+tiles, max",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.754,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.677,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4371,6 +5187,30 @@
     "video_id": "V2",
     "time_s": 59.0,
     "ap": 0.981
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 43.767,
+    "ap": 0.865
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.767,
+    "ap": 0.131
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.22
    }
   }
  },
@@ -4379,9 +5219,9 @@
   "text": "main event",
   "fps": 4,
   "views": "full+tiles, mean",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.75,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.674,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4496,6 +5336,30 @@
     "video_id": "V2",
     "time_s": 49.0,
     "ap": 0.966
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.843
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.767,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 19.267,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.267,
+    "ap": 0.269
    }
   }
  },
@@ -4504,9 +5368,9 @@
   "text": "both",
   "fps": 0.5,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.643,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.588,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4621,6 +5485,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.969
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.887
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.022
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.121
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.267,
+    "ap": 0.281
    }
   }
  },
@@ -4629,9 +5517,9 @@
   "text": "both",
   "fps": 0.5,
   "views": "full+tiles, max",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.78,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.702,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4746,6 +5634,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.973
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.862
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 20.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.176
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.267,
+    "ap": 0.264
    }
   }
  },
@@ -4754,9 +5666,9 @@
   "text": "both",
   "fps": 0.5,
   "views": "full+tiles, mean",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.709,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.644,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4871,6 +5783,30 @@
     "video_id": "V2",
     "time_s": 50.0,
     "ap": 0.964
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.923
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.125
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.267,
+    "ap": 0.268
    }
   }
  },
@@ -4879,9 +5815,9 @@
   "text": "both",
   "fps": 1,
   "views": "full frame",
-  "hits": 12,
-  "of": 19,
-  "mAP": 0.655,
+  "hits": 13,
+  "of": 23,
+  "mAP": 0.596,
   "detail": {
    "Q01": {
     "hit": true,
@@ -4996,6 +5932,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.974
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.0,
+    "ap": 0.839
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.022
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.0,
+    "ap": 0.112
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 20.0,
+    "ap": 0.284
    }
   }
  },
@@ -5004,9 +5964,9 @@
   "text": "both",
   "fps": 1,
   "views": "full+tiles, max",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.759,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.686,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5121,6 +6081,30 @@
     "video_id": "V2",
     "time_s": 56.0,
     "ap": 0.975
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.898
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.0,
+    "ap": 0.158
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 15.0,
+    "ap": 0.28
    }
   }
  },
@@ -5129,9 +6113,9 @@
   "text": "both",
   "fps": 1,
   "views": "full+tiles, mean",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.732,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.662,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5246,6 +6230,30 @@
     "video_id": "V2",
     "time_s": 50.0,
     "ap": 0.979
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.891
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.025
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 15.0,
+    "ap": 0.117
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 19.0,
+    "ap": 0.278
    }
   }
  },
@@ -5254,9 +6262,9 @@
   "text": "both",
   "fps": 2,
   "views": "full frame",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.666,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.606,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5371,6 +6379,30 @@
     "video_id": "V2",
     "time_s": 55.5,
     "ap": 0.982
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.856
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.024
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.111
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.276
    }
   }
  },
@@ -5379,9 +6411,9 @@
   "text": "both",
   "fps": 2,
   "views": "full+tiles, max",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.76,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.686,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5496,6 +6528,30 @@
     "video_id": "V2",
     "time_s": 55.5,
     "ap": 0.984
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.888
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.5,
+    "ap": 0.136
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.284
    }
   }
  },
@@ -5504,9 +6560,9 @@
   "text": "both",
   "fps": 2,
   "views": "full+tiles, mean",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.734,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.664,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5621,6 +6677,30 @@
     "video_id": "V2",
     "time_s": 50.0,
     "ap": 0.985
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.901
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.5,
+    "ap": 0.026
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.113
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.282
    }
   }
  },
@@ -5629,9 +6709,9 @@
   "text": "both",
   "fps": 4,
   "views": "full frame",
-  "hits": 14,
-  "of": 19,
-  "mAP": 0.672,
+  "hits": 15,
+  "of": 23,
+  "mAP": 0.609,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5746,6 +6826,30 @@
     "video_id": "V2",
     "time_s": 55.5,
     "ap": 0.978
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.267,
+    "ap": 0.852
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 22.0,
+    "ap": 0.021
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.109
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.266
    }
   }
  },
@@ -5754,9 +6858,9 @@
   "text": "both",
   "fps": 4,
   "views": "full+tiles, max",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.756,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.682,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5871,6 +6975,30 @@
     "video_id": "V2",
     "time_s": 55.5,
     "ap": 0.981
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 42.0,
+    "ap": 0.864
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 47.0,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 16.267,
+    "ap": 0.138
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 14.5,
+    "ap": 0.296
    }
   }
  },
@@ -5879,9 +7007,9 @@
   "text": "both",
   "fps": 4,
   "views": "full+tiles, mean",
-  "hits": 15,
-  "of": 19,
-  "mAP": 0.739,
+  "hits": 16,
+  "of": 23,
+  "mAP": 0.667,
   "detail": {
    "Q01": {
     "hit": true,
@@ -5996,6 +7124,30 @@
     "video_id": "V2",
     "time_s": 51.267,
     "ap": 0.979
+   },
+   "D12": {
+    "hit": true,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.894
+   },
+   "D13": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 21.767,
+    "ap": 0.023
+   },
+   "D14": {
+    "hit": false,
+    "video_id": "V1",
+    "time_s": 14.5,
+    "ap": 0.111
+   },
+   "D15": {
+    "hit": false,
+    "video_id": "V2",
+    "time_s": 18.5,
+    "ap": 0.274
    }
   }
  }

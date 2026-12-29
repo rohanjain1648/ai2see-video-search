@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "model": "siglip2-b16-384",
+  "repo": "google/siglip2-base-patch16-384",
+  "revision": "f775b65a79762255128c981547af89addcfe0f88",
+  "device": "cuda",
+  "fps": 1.0,
+  "tiles": true,
+  "videos": [
+    {
+      "id": "V1",
+      "frames_indexed": 60
+    },
+    {
+      "id": "V2",
+      "frames_indexed": 60
+    }
+  ],
+  "frames": 120,
+  "vectors": 1080,
+  "indexing_seconds": 18.71,
+  "model_load_seconds": 11.26,
+  "index_bytes": 1675000
+}

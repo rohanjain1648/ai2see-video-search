@@ -1,0 +1,8 @@
+{
+  "model": "clip-b32",
+  "device": "cpu",
+  "queries": 5,
+  "load_seconds": 5.95,
+  "warm_query_ms_median": 40.74,
+  "warm_query_ms_max": 55.51
+}

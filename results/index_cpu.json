@@ -1,0 +1,24 @@
+{
+  "format_version": 1,
+  "model": "clip-b32",
+  "repo": "openai/clip-vit-base-patch32",
+  "revision": "3d74acf9a28c67741b2f4f2ea7635f0aaf6f0268",
+  "device": "cpu",
+  "fps": 1.0,
+  "tiles": true,
+  "videos": [
+    {
+      "id": "V1",
+      "frames_indexed": 60
+    },
+    {
+      "id": "V2",
+      "frames_indexed": 60
+    }
+  ],
+  "frames": 120,
+  "vectors": 1080,
+  "indexing_seconds": 77.25,
+  "model_load_seconds": 5.41,
+  "index_bytes": 1122040
+}

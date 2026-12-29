@@ -8,7 +8,7 @@ import sys
 import time
 from pathlib import Path
 
-DEFAULT_MODEL, DEFAULT_FPS = "siglip2-b16-384", 2.0
+DEFAULT_FPS = 1.0
 
 
 def load_queries(path: str) -> list[dict]:
@@ -32,9 +32,11 @@ def cmd_index(args) -> None:
     from videosearch.index import build
     from videosearch.video import find_videos
     find_videos(args.videos)  # fail on a bad path before loading a model
-    from videosearch.encoder import Encoder
+    from videosearch.encoder import Encoder, pick_device, pick_model
     started = time.perf_counter()
-    encoder = Encoder(args.model, args.device)
+    device = pick_device(args.device)
+    encoder = Encoder(pick_model(args.model, device), device)
+    print(f"model {encoder.name} on {device}", file=sys.stderr, flush=True)
     encoder.load("image")
     load_seconds = time.perf_counter() - started
     index = build(args.videos, encoder, args.fps, args.tiles, args.batch_size)
@@ -75,9 +77,10 @@ def main() -> None:
     p = commands.add_parser("index", help="embed every video once and save the index")
     p.add_argument("--videos", required=True)
     p.add_argument("--out", required=True)
-    p.add_argument("--model", default=DEFAULT_MODEL, choices=["siglip2-b16-384", "clip-b32"])
+    p.add_argument("--model", default="auto", choices=["auto", "siglip2-b16-384", "clip-b32"],
+                   help="auto: siglip2-b16-384 with an NVIDIA GPU, clip-b32 without")
     p.add_argument("--fps", type=float, default=DEFAULT_FPS, help="frames sampled per second")
-    p.add_argument("--tiles", action=argparse.BooleanOptionalAction, default=False,
+    p.add_argument("--tiles", action=argparse.BooleanOptionalAction, default=True,
                    help="also embed overlapping square crops of each frame")
     p.add_argument("--batch-size", type=int, default=32)
     p.add_argument("--device", default="auto", help="auto, cpu or cuda")
