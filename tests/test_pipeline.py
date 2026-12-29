@@ -18,7 +18,7 @@ from videosearch.index import Index, build  # noqa: E402
 from videosearch.rerank import fit, rerank, to_patches  # noqa: E402
 from videosearch.text import drop_command, main_event  # noqa: E402
 from videosearch.video import find_videos, sample_frames, view_boxes  # noqa: E402
-from videosearch.weights import read_weights  # noqa: E402
+from videosearch.weights import WordTable, read_weights  # noqa: E402
 
 
 def grey(level):
@@ -220,6 +220,16 @@ def test_weights_are_read_as_stored_and_a_missing_one_is_an_error(tmp_path):
     save_file({"weight": source.weight.data.contiguous()}, tmp_path / "broken.safetensors")
     with pytest.raises(RuntimeError, match="bias"):
         read_weights(target, tmp_path / "broken.safetensors")
+
+
+def test_word_vectors_are_taken_from_the_file_when_needed(tmp_path):
+    import torch
+    from safetensors.torch import save_file
+    table = torch.randn(50, 4)
+    save_file({"words": table}, tmp_path / "m.safetensors")
+    ids = torch.tensor([[7, 3, 3], [49, 0, 7]])
+    assert torch.equal(WordTable(tmp_path / "m.safetensors", "words", torch.float16)(ids),
+                       torch.nn.functional.embedding(ids, table.half()))
 
 
 def test_a_damaged_video_does_not_stop_the_others(tmp_path):

@@ -23,7 +23,7 @@ PROMPT = ("<|im_start|>user\n<|vision_start|>{image}<|vision_end|>"
           "<|im_start|>assistant\n<think>\n\n</think>\n\n")
 SHORTLIST, FINALISTS = 20, 5
 CROP_PIXELS, SCENE_PIXELS = 512 * 512, 960 * 544
-BATCH_PIXELS = 5 * CROP_PIXELS  # ten crops at a time are 4% faster but need 220 MB more
+BATCH_PIXELS = 5 * CROP_PIXELS  # ten crops at a time need 200 MB more and are no faster
 PATCH, MERGE = 16, 2  # the model sees 16-pixel patches, joined 2 x 2 into one token
 
 
@@ -57,17 +57,17 @@ class Judge:
     """Asks the vision-language model whether a picture shows what the question describes."""
 
     def __init__(self, device: str):
-        from transformers import AutoTokenizer, Qwen3_5ForConditionalGeneration
+        from transformers import AutoTokenizer, Qwen3_5Model
         from transformers.utils import logging
         logging.set_verbosity_error()  # else it recommends optional faster kernels
         self.device, self.name = device, REPO
         dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
-        self.model = load_pretrained(Qwen3_5ForConditionalGeneration, REPO, REVISION, WEIGHTS, device, dtype)
-        if device.startswith("cuda"):
-            torch.cuda.empty_cache()  # building the model briefly holds its word table twice
+        self.model = load_pretrained(Qwen3_5Model, REPO, REVISION, WEIGHTS, device, dtype, prefix="model.")
         self.tokenizer = AutoTokenizer.from_pretrained(REPO, revision=REVISION)
-        self.yes, self.no = ([self.tokenizer.encode(word, add_special_tokens=False)[0] for word in words]
-                             for words in (("Yes", "yes"), ("No", "no")))
+        words = [[self.tokenizer.encode(word, add_special_tokens=False)[0] for word in spellings]
+                 for spellings in (("Yes", "yes"), ("No", "no"))]
+        # Its output layer is the word table again, so these four rows score the four answers.
+        self.answers = self.model.get_input_embeddings()(torch.tensor(words)).to(device, torch.float32)
 
     def log_odds(self, question: str, pictures, pixels: int) -> np.ndarray:
         """log(P(yes) / P(no)) for each picture, shown at about this many pixels."""
@@ -88,10 +88,11 @@ class Judge:
         ids = self.tokenizer(PROMPT.format(image=image, question=question), add_special_tokens=False,
                              return_tensors="pt")["input_ids"].to(self.device).repeat(len(pictures), 1)
         output = self.model(input_ids=ids, attention_mask=torch.ones_like(ids), pixel_values=patches,
-                            image_grid_thw=grid, logits_to_keep=1, use_cache=False,
+                            image_grid_thw=grid, use_cache=False,
                             mm_token_type_ids=(ids == self.model.config.image_token_id).int())
-        logits = output.logits[:, -1].float()
-        return (logits[:, self.yes].logsumexp(1) - logits[:, self.no].logsumexp(1)).cpu().numpy()
+        last = output.last_hidden_state[:, -1].float()
+        yes, no = torch.einsum("pd,awd->apw", last, self.answers).logsumexp(2)  # p pictures, a answers, w spellings
+        return (yes - no).cpu().numpy()
 
 
 def rerank(index, query_vector: np.ndarray, question: str, judge, shortlist: int = SHORTLIST,
