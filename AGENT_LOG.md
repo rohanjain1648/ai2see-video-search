@@ -13,3 +13,16 @@ borderline cases with frames decoded at exact timestamps. They disagreed: the sh
 **Decision.** Throw the sheets away, relabel from exact frames and rescore everything. The search itself was
 not affected, because it reads each frame's own timestamp. The contact sheet now re-opens the MP4 at every
 answer's `time_s`, so a timestamp error would be visible.
+
+## Checkpoint 2
+
+**Instruction.** Run the frozen baseline on the new questions, explain one miss from the footage, predict what
+one change will do, then build and measure it.
+
+**Check.** With the second model, all 13 answers counted as right. The agent then opened each answer at full
+resolution. In Q12 the outstretched arm goes to a bin beside the table, not to the drinks. The agent's own label
+had counted that moment, in favour of its own result.
+
+**Decision.** Correct the label and count Q12 as a miss, before the design was frozen and before any result on the
+questions kept aside was looked at. A later repeat with a different batch size also turned Q13 from right to
+wrong. The batch size was not switched back to win it; the notes report how far rounding moves the scores.

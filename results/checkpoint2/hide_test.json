@@ -1,24 +1,62 @@
 {
-  "V4 28s": {
-    "score": 0.156,
-    "change when hidden": {
-      "jacket on the chair": 0.001,
-      "black-jacket person and bag": -0.0476,
-      "walkers at the back": 0.0014,
-      "person in the blue shirt": -0.0003,
-      "man in grey": 0.0043,
-      "snack table": -0.0111
+  "V4 28 s": {
+    "cosine": 0.156,
+    "second model log-odds": 1.02,
+    "change in log-odds when hidden": {
+      "jacket on the chair": {
+        "first": 0.12,
+        "second": 0.99
+      },
+      "black-jacket person and bag": {
+        "first": -5.37,
+        "second": -4.32
+      },
+      "walkers at the back": {
+        "first": 0.16,
+        "second": -0.03
+      },
+      "person in the blue shirt": {
+        "first": -0.03,
+        "second": 0.4
+      },
+      "man in grey": {
+        "first": 0.48,
+        "second": 0.99
+      },
+      "snack table": {
+        "first": -1.25,
+        "second": 1.24
+      }
     }
   },
-  "V4 47s": {
-    "score": 0.1659,
-    "change when hidden": {
-      "jacket on the chair": -0.0291,
-      "black-jacket person (cut by the crop edge)": -0.0056,
-      "walker at the back": -0.0064,
-      "person in the blue shirt": -0.0018,
-      "bag by the wall": 0.0015,
-      "snack table": -0.0012
+  "V4 47 s": {
+    "cosine": 0.1659,
+    "second model log-odds": -2.67,
+    "change in log-odds when hidden": {
+      "jacket on the chair": {
+        "first": -3.28,
+        "second": -0.18
+      },
+      "black-jacket person (cut by the crop edge)": {
+        "first": -0.63,
+        "second": -1.29
+      },
+      "walker at the back": {
+        "first": -0.73,
+        "second": -0.3
+      },
+      "person in the blue shirt": {
+        "first": -0.2,
+        "second": 0.39
+      },
+      "bag by the wall": {
+        "first": 0.17,
+        "second": -0.46
+      },
+      "snack table": {
+        "first": -0.14,
+        "second": 0.52
+      }
     }
   }
 }

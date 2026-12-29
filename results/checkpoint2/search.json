@@ -1,0 +1,10 @@
+{
+  "model": "siglip2-b16-384",
+  "second_model": "Qwen/Qwen3.5-0.8B",
+  "device": "cuda",
+  "queries": 13,
+  "load_seconds": 13.38,
+  "warm_query_ms_median": 5870.83,
+  "warm_query_ms_max": 6154.46,
+  "peak_gpu_mb": 1391
+}

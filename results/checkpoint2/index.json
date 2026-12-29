@@ -1,0 +1,42 @@
+{
+  "format_version": 2,
+  "model": "siglip2-b16-384",
+  "repo": "google/siglip2-base-patch16-384",
+  "revision": "f775b65a79762255128c981547af89addcfe0f88",
+  "logit_scale": 112.846,
+  "device": "cuda",
+  "fps": 1.0,
+  "tiles": true,
+  "videos": [
+    {
+      "id": "V1",
+      "frames_indexed": 60,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "V2",
+      "frames_indexed": 60,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "V3",
+      "frames_indexed": 60,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "V4",
+      "frames_indexed": 60,
+      "width": 1920,
+      "height": 1072
+    }
+  ],
+  "frames": 240,
+  "vectors": 2160,
+  "indexing_seconds": 28.37,
+  "model_load_seconds": 10.65,
+  "vector_bytes": 3349000,
+  "picture_bytes": 61905430
+}

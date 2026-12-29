@@ -1,7 +1,27 @@
 # Notes: checkpoint 2
 
-The explanation and prediction below were committed before the second model was run or any search code
-was changed. Results follow in a later commit.
+A second model now re-reads the 20 best frames of each search and puts them in a new order. It fixes two of
+the four new misses and breaks none of the 13 questions. On labelled test questions the first answer is right for
+30 of 38 instead of 23, and for 28 of 34 instead of 23 on questions kept aside. The price is time:
+3 to 6 seconds per question on a laptop GPU instead of milliseconds.
+
+## Before and after
+
+| | Before (frozen checkpoint 1) | After |
+|---|---|---|
+| Q01-Q09 | all right | all right |
+| Q10 red top, left of the chairs | V3 14.0 s, miss | **V3 8.0 s, right** |
+| Q11 black jacket, bending over a bag | V4 47.0 s, miss | **V4 33.0 s, right** |
+| Q12 light blue, reaching for the drinks | V3 55.0 s, miss | V3 54.0 s, miss |
+| Q13 blue shirt, getting up | V4 54.0 s, miss | V4 13.0 s, miss |
+
+The picture shows the best three frames for each question before and after, as the crops that matched. Green is
+right, red is wrong, and `#14 > #1` means that the frame moved from place 14 to place 1.
+[The same for Q01-Q09](results/checkpoint2/before_after_earlier.jpg).
+
+![Ranked frames before and after, Q10 to Q13](results/checkpoint2/before_after.jpg)
+
+Full answers: [before](results/checkpoint2/baseline_answers.json), [after](answers.json).
 
 ## The miss: Q11
 
@@ -18,32 +38,123 @@ walking at the back, and a bag by the wall.
 are present, not which belongs to whom. A jacket on a chair therefore counts as much as a jacket on the
 person bending.
 
-**Test.** Blur one thing at a time in the winning crop and score it again (`scripts/hide_test.py`).
+**Test.** Blur one thing at a time in the crop and score it again (`scripts/hide_test.py`). The numbers are
+changes in log-odds, so the two models can be compared.
 
-| Hidden | 47.0 s, wrong frame (0.166) | 28.0 s, right frame (0.156) |
+| Hidden (first / second model) | 47.0 s, wrong frame | 28.0 s, right frame |
 |---|---|---|
-| The jacket on the chair | **-0.029** | +0.001 |
-| The black-jacket person | -0.006 (cut in half) | **-0.048** (with the bag) |
-| Whoever is walking at the back | -0.006 | +0.001 |
-| The person in the blue shirt | -0.002 | 0.000 |
+| The jacket on the chair | **-3.3 / -0.2** | +0.1 / +1.0 |
+| The black-jacket person | -0.6 / -1.3 (cut in half) | **-5.4 / -4.3** (with the bag) |
+| Whoever is walking at the back | -0.7 / -0.3 | +0.2 / 0.0 |
+| The person in the blue shirt | -0.2 / +0.4 | 0.0 / +0.4 |
+| The snack table | -0.1 / +0.5 | -1.2 / +1.2 |
 
-An unworn jacket won the search. Without it the wrong frame scores 0.137, below the right one.
+The first model lost most when the unworn jacket was hidden: that jacket won the search. The second model
+hardly noticed it.
 
-## Prediction
+## Prediction and outcome
 
-**The one change:** take the 20 best frames from the current search and let a small vision-language model
-put them in a new order. It reads the picture and the sentence together, so it can check that the jacket is
-on the person who is bending.
+The left column is copied from commit `3b11f75`, made before the second model was run on any question.
 
-1. **Q11** moves into 26.0-35.3 s.
-2. **Q10, Q12 and Q13** can also be fixed, because their right frames are already ranked 2, 2 and 4. Q13 is the
-   least certain: only one sampled frame shows the person getting up.
-3. **E06, D05 and D13** stay wrong. Their right frames are ranked 52, 30 and 69, so the second model never
-   sees them.
-4. **Q01-Q09** stay right. The risk is small things, such as the hydrant in Q07, if the second model sees less
-   detail than the crops did.
-5. **If the explanation is right**, hiding the jacket on the chair will barely change the second model's score.
-6. **Cost:** from 7 ms to more than a second per question, about 2 GB more GPU memory, and a 1.7 GB download.
+| Predicted | Outcome |
+|---|---|
+| **Q11** moves into 26.0-35.3 s. | Yes: 33.0 s |
+| **Q10, Q12 and Q13** can also be fixed, because their right frames are already ranked 2, 2 and 4. Q13 is the least certain: only one sampled frame shows the person getting up. | Q10 yes, **Q12 and Q13 no**. The frame ranked 2 for Q12 was wrongly labelled (see Limits); its best right frame was ranked 3. |
+| **E06, D05 and D13** stay wrong. Their right frames are ranked 52, 30 and 69, so the second model never sees them. | Yes, all three |
+| **Q01-Q09** stay right. The risk is small things, such as the hydrant in Q07, if the second model sees less detail than the crops did. | Yes, after one fix (see Regressions) |
+| **If the explanation is right**, hiding the jacket on the chair will barely change the second model's score. | Yes: -0.2, against -3.3 for the first model |
+| **Cost:** from 7 ms to more than a second per question, about 2 GB more GPU memory, and a 1.7 GB download. | 3 to 6 s, 0.8 GB more, 1.7 GB |
+
+**Why Q12 failed.** The answer, 54.0 s, shows the right person with an outstretched arm, but the arm goes to a
+bin beside the table. The real reach, 42.4 to 51.4 s, is ranked lower: the person faces the camera there, and the
+denim jacket looks darker than from behind.
+
+**Why Q13 failed.** The person gets up at 10 s and stands in the same place from 11 to 13 s. The right frame rose
+from place 4 to place 2, only 0.07 log-odds behind 13.0 s. That gap is within the rounding noise described under
+Limits.
+
+## How the second look works
+
+The second model, Qwen3.5-0.8B, is asked "Does this picture show the following ... yes or no". The answer is
+its log-odds of yes against no. Three log-odds are added: the first model's similarity (multiplied by the
+scale that comes with its weights, so nothing is tuned), the second model on the best crop, and the second
+model on the whole picture. The whole picture costs twice as much, so only the best 5 get it.
+
+Right first answers are too coarse to choose settings with 38 questions. The table shows how often a right
+frame scores above a wrong one, for the 25 questions whose shortlist holds both (`scripts/variants.py`). Chance
+is 0.5.
+
+| Scores added up | Right above wrong | Difference from the one used, 95% interval |
+|---|---|---|
+| First model alone | 0.76 | -0.14  (-0.25 to -0.05) |
+| Second model on the crop | 0.86 | -0.05  (-0.11 to -0.01) |
+| Second model on the whole picture | 0.88 | -0.03  (-0.10 to +0.06) |
+| First model + crop | 0.87 | -0.03  (-0.09 to +0.01) |
+| **All three (used)** | **0.90** |  |
+| All three, stricter prompt | 0.90 | 0.00  (-0.02 to +0.01) |
+| All three, sharper crop (704 px) | 0.90 | 0.00  (-0.04 to +0.03) |
+
+All three together score highest, but only the first model alone and the crop alone are reliably worse. A stricter
+prompt and a sharper crop made no difference, so the simpler and cheaper versions stayed. A model with 2 billion
+parameters might do better, but its 4.3 GB of weights do not fit in this laptop's free memory.
+
+## Test questions
+
+| | First answer right | Visible for under 30 s | mAP |
+|---|---|---|---|
+| 38 questions on V1-V4, used for design | 23 -> **30** | 12 -> 19 of 27 | 0.64 -> 0.70 |
+| 34 questions kept aside, V1-V4 with six other MEVA clips | 23 -> **28** | 4 -> 7 of 12 | 0.68 -> 0.72 |
+
+The gain holds on the questions kept aside: 15 percentage points, with a 95% interval from 3 to 26.
+
+## Regressions
+
+- **Q05, found and fixed during development.** The first version gave the second model the shortened question,
+  "a pedestrian walking left across the foreground", and someone crossing the gym won. The second model now
+  reads the whole question. The first model still needs the short one, because naming the bus attracts it.
+- **Questions kept aside:** none.
+
+## Cost
+
+| | Before | After |
+|---|---|---|
+| Time per question (median) | 7 ms; 28 ms when the laptop slows down | 3.2 s; 5.9 s when it slows down |
+| Peak GPU memory in search | 0.5 GB | 1.4 GB |
+| Peak main memory reserved by search | 4.5 GB | 4.3 GB |
+| Loading models before the first question | 18 s | 13 s |
+| Indexing four one-minute clips | 28.9 s | 28.4 s |
+| Index size | 3.3 MB | 65 MB, of which 62 MB are pictures |
+| Model download | 1.5 GB | 3.2 GB |
+
+RTX 4050 Laptop. It slows down when hot or on battery: the 38 test questions took 3.2 s each, but the run that
+wrote the committed answers took 5.9 s (`results/checkpoint2/search.json`). The pictures are stored so that search
+does not need the videos.
+
+The first working version reserved 5.6 GB and sometimes ran out of memory on this laptop. Copying weights in small
+pieces, dropping the first tokenizer and scoring five crops at a time instead of ten saved 0.8 GB. Leaving each
+model's word table in its file saved 0.5 GB more, and 0.7 GB on the GPU. The second model's output stayed the same,
+bit for bit, on 100 pictures.
+
+## Where it still fails
+
+- **Outside the best 20**, a right frame is never seen again. This limits E06, D05 and D13.
+- **Movement.** One still picture hardly shows whether someone is getting up or already standing (Q13).
+- **Right for the wrong reason.** The crop that matched Q06 shows a magazine on the front bench, not the
+  camouflage backpack. The time counts only because the backpack is in view for the whole minute.
+- **Order in time** is read by the second model but not checked against the video.
+- **Nothing is ever rejected.** Every question still gets an answer.
+
+## Limits of these numbers
+
+- **Rounding decides close calls.** The second model computes in 16 bits. Scoring the same crops in batches of 1, 5
+  or 10 should change nothing, but it moves their log-odds by about 0.14, at most 0.46. With batches of ten instead
+  of five, Q13 was right, and three of the questions kept aside changed sides (27 right instead of 28). One
+  question more or less therefore means nothing. Keeping the model's running sum in 32 bits hardly helped (0.12),
+  and scoring one crop at a time takes three times as long.
+- Questions and labels were written by the coding agent. The label of Q12 first included 53.4 to 54.3 s and was
+  corrected when the answer was checked by eye, which turned one right answer into a miss.
+- The settings were chosen on the first set. The second set was scored only after the design was frozen
+  (`b3b49fe`), and again after each of two later changes to memory use.
 
 ---
 
