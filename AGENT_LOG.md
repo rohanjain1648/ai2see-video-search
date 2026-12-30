@@ -40,3 +40,28 @@ choice. All 32 impossible ones were rejected, but 7 of 28 genuine matches were l
 questions kept aside, and changing the rule after seeing them would turn the test into another calibration. The lost
 matches are mostly small things that the second model does not recognise, so that is what to improve next, measured on
 new questions.
+
+## Checkpoint 4
+
+**Instruction.** Find the slowest part of a repeated search, change one thing and measure it against a preserved baseline.
+Make "after" and "before" count.
+
+**Suggestion rejected.** The agent proposed to solve the second model's attention for the whole sequence at once, not in
+blocks of 64 tokens. The code would be shorter. Its first draft was off by about 1.0 from the library's output, because a
+factor was missing; the comparison showed that at once. After the fix it agreed to a millionth and was about 15% faster
+than the block version on the GPU. On the processor it took 445 to 580 ms per layer instead of 35 to 63 ms. Without a GPU
+the final check runs there, so the blocks stayed.
+
+**Suggestion changed.** The first rule for event order counted the wrong side twice. On the 28 calibration questions
+it was right 18 times: it found 14 of 21 real events and rejected 4 of 7 wrong orders. The simpler rule was right 19
+times (13 and 6), so it is used.
+
+**Suggestions rejected after measuring.** Larger pictures for the final check: seven settings gave 102 to 106 right
+decisions on 115 questions, and the existing one already gave 106. Averaging neighbouring frames: right answers on 34
+questions kept aside fell from 28 to between 24 and 26.
+
+**Checks of the agent's own work.** One of its new questions was unfair, because the person in red still stood by the chairs at
+46 s; it was removed. The first benchmark was thrown away because the laptop had been unplugged while it ran. It was
+repeated on mains power, with the power source logged every 30 seconds. There the baseline took 7.4 s per question, much
+more than before. Timed one after the other on four questions, the published checkpoint 3 code took 4.2 s and the
+benchmark's baseline 4.1 s. So the report gives both savings, not only the larger one.

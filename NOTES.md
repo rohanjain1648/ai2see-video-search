@@ -1,3 +1,6 @@
+Checkpoint 4 is described in [REPORT.md](REPORT.md). These notes on the earlier checkpoints are unchanged. Since then
+the threshold is 0.40 instead of 0.61, and a before/after clause is used instead of dropped.
+
 # Notes: checkpoint 3
 
 Search can now answer `NOT_FOUND`. It picks its best frame exactly as before, then shows that one frame to the second

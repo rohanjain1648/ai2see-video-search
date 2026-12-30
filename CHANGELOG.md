@@ -1,5 +1,15 @@
 # Changelog
 
+## Checkpoint 4
+
+- With a GPU, a question takes 28% to 58% less time, depending on the speed of the processor. The second model no longer goes through the attention loop of the
+  transformers library (`videosearch/delta_rule.py`). Rounding can move an answer to another second of the same scene.
+- For "X after Y" and "X before Y", `search` also looks for Y on the right side of X in the same video. The second model
+  now reads only X. `search --no-order` gives the earlier behaviour.
+- `--min-score` is 0.4 instead of 0.61 by default: fewer real events are rejected and more false matches get through.
+- New: `scripts/benchmark.py` times indexing, a cold start and repeated questions. `scripts/rejection.py` accepts several
+  files and compares thresholds for different mixes of questions with `--mix`.
+
 ## Checkpoint 3
 
 - `search` can answer `{"id": ..., "status": "NOT_FOUND"}`. The second model looks at the winning frame once more

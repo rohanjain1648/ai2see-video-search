@@ -1,0 +1,10 @@
+{
+  "model": "clip-b32",
+  "second_model": "Qwen/Qwen3.5-0.8B",
+  "device": "cpu",
+  "queries": 24,
+  "load_seconds": 26.72,
+  "warm_query_ms_median": 23581.08,
+  "warm_query_ms_max": 26783.81,
+  "peak_gpu_mb": null
+}
