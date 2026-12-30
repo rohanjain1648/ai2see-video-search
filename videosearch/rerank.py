@@ -13,6 +13,7 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
+from .delta_rule import speed_up
 from .text import drop_command
 from .weights import load_pretrained
 
@@ -66,6 +67,7 @@ class Judge:
         self.device, self.name = device, REPO
         dtype = torch.bfloat16 if device.startswith("cuda") else torch.float32
         self.model = load_pretrained(Qwen3_5Model, REPO, REVISION, WEIGHTS, device, dtype, prefix="model.")
+        speed_up(self.model)
         self.tokenizer = AutoTokenizer.from_pretrained(REPO, revision=REVISION)
         words = [[self.tokenizer.encode(word, add_special_tokens=False)[0] for word in spellings]
                  for spellings in (("Yes", "yes"), ("No", "no"))]
@@ -115,19 +117,18 @@ class Judge:
 
 
 def rerank(index, query_vector: np.ndarray, question: str, judge, shortlist: int = SHORTLIST,
-           finalists: int = FINALISTS) -> list[dict]:
+           finalists: int = FINALISTS, extra: np.ndarray | float = 0.0) -> list[dict]:
     """The best frames of the first search in a new order, by the sum of three log-odds.
 
-    similarity  the first model, times the scale learned with its weights
+    similarity  the first model (plus `extra`), times the scale learned with its weights
     crop        the second model on the best-matching crop, where small things are clear
     scene       the second model on the whole picture, where positions are clear. This costs
                 twice as much, so only the finalists get it, and they always rank first.
 
-    The second model reads the whole question, including a before/after clause that the first
-    search has to drop. `score` is its probability of "yes".
+    `score` is the second model's probability of "yes".
     """
     question = drop_command(question).rstrip(" .")
-    frames = index.shortlist(query_vector, shortlist)
+    frames = index.shortlist(query_vector, shortlist, extra)
     pictures = index.pictures(frames)
     similarity = index.meta["logit_scale"] * np.array([f.score for f in frames])
     crop = judge.log_odds(question, [index.crop(p, f) for p, f in zip(pictures, frames)], CROP_PIXELS)

@@ -33,7 +33,8 @@ class Frame:
     video_id: str
     time_s: float
     view: int       # 0 = full frame, 1.. = tile
-    score: float    # cosine similarity
+    score: float    # cosine similarity, plus what the caller added to it
+    number: int     # position among all frames of the index
 
 
 def picture_name(video_id: str, time_s: float) -> str:
@@ -78,23 +79,31 @@ class Index:
             return cls(data["embeddings"].astype(np.float32), data["video"],
                        data["time_s"], data["view"], meta, folder)
 
-    def shortlist(self, query_vector: np.ndarray, k: int) -> list[Frame]:
-        """The k most similar frames of the whole collection, best first."""
-        scores = self.embeddings @ query_vector
-        starts = np.flatnonzero(self.view == 0)  # each frame's rows follow its full-frame row
-        per_frame = np.maximum.reduceat(scores, starts)
+    @property
+    def starts(self) -> np.ndarray:
+        """The first row of every frame: its full view, which the rows of its tiles follow."""
+        return np.flatnonzero(self.view == 0)
+
+    def similarity(self, vector: np.ndarray) -> np.ndarray:
+        """Cosine similarity of a text to every frame, by the frame's best view."""
+        return np.maximum.reduceat(self.embeddings @ vector, self.starts)
+
+    def shortlist(self, query_vector: np.ndarray, k: int, extra: np.ndarray | float = 0.0) -> list[Frame]:
+        """The k best frames of the whole collection by similarity plus `extra`, best first."""
+        scores, starts = self.embeddings @ query_vector, self.starts
+        per_frame = np.maximum.reduceat(scores, starts) + extra
         ends = np.append(starts[1:], len(scores))
         frames = []
         for i in np.argsort(-per_frame, kind="stable")[:k]:
             row = starts[i] + int(np.argmax(scores[starts[i]:ends[i]]))
             video = int(self.video[row])
             frames.append(Frame(video, self.meta["videos"][video]["id"], round(float(self.time_s[row]), 3),
-                                int(self.view[row]), float(scores[row])))
+                                int(self.view[row]), float(per_frame[i]), int(i)))
         return frames
 
-    def best(self, query_vector: np.ndarray) -> dict:
+    def best(self, query_vector: np.ndarray, extra: np.ndarray | float = 0.0) -> dict:
         """The most similar frame, scored by cosine similarity. This is the checkpoint 1 search."""
-        frame = self.shortlist(query_vector, 1)[0]
+        frame = self.shortlist(query_vector, 1, extra)[0]
         return {"video_id": frame.video_id, "time_s": frame.time_s, "score": round(frame.score, 4)}
 
     def pictures(self, frames: list[Frame]) -> list[np.ndarray]:

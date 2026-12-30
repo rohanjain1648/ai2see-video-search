@@ -13,12 +13,13 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from scripts import rejection  # noqa: E402
+from scripts import benchmark, rejection  # noqa: E402
 from main import cmd_search, load_queries, main  # noqa: E402
+from videosearch.delta_rule import gated_delta_rule, speed_up  # noqa: E402
 from videosearch.index import Index, build  # noqa: E402
 from videosearch.rerank import fit, rerank, to_patches  # noqa: E402
-from videosearch.search import find  # noqa: E402
-from videosearch.text import drop_command, main_event  # noqa: E402
+from videosearch.search import around, find  # noqa: E402
+from videosearch.text import drop_command, main_event, split_order  # noqa: E402
 from videosearch.video import find_videos, sample_frames, view_boxes  # noqa: E402
 from videosearch.weights import WordTable, build_model, read_weights  # noqa: E402
 
@@ -145,6 +146,17 @@ class WornJacket:
         return float(WornJacket().log_odds(question, [crop], 0)[0])
 
 
+class SeesRed(WornJacket):
+    """A second model that says yes to every picture with something red in it."""
+
+    def log_odds(self, question, pictures, pixels):
+        self.questions.append(question)
+        return np.where([is_colour(p, RED).any() for p in pictures], 5.0, -5.0)
+
+    def confirm(self, question, scene, crop):
+        return float(SeesRed().log_odds(question, [crop], 0)[0])
+
+
 def jacket_clip(folder, worn_at_ms):
     """A red jacket lies far from a blue person, except when the person wears it."""
     def draw(ms):
@@ -221,6 +233,43 @@ def test_without_reordering_the_first_choice_is_still_checked(jacket_index):
     assert judge.questions == [] and len(judge.checked) == 1
 
 
+def row_clip(folder, colours):
+    """One second per entry: a red, a blue or no square."""
+    (folder / "clips").mkdir()
+    write_clip(folder / "clips/a.mp4", range(0, 1000 * len(colours), 1000), draw=lambda ms: (
+        grey(128) if colours[ms // 1000] is None else patch(grey(128), colours[ms // 1000], 8, 8, 48)))
+    build(folder / "clips", folder / "idx", PresentThings(), fps=1, tiles=False).save()
+    return Index.load(folder / "idx")
+
+
+RED_QUERY, BLUE_QUERY = np.array([1, 0, 0], np.float32), np.array([0, 1, 0], np.float32)
+
+
+@pytest.mark.parametrize("question, time_s", [
+    ("a red square after the blue square", 5.0), ("a red square before the blue square", 1.0)])
+def test_the_other_event_decides_which_of_two_equal_moments_is_meant(tmp_path, question, time_s):
+    index = row_clip(tmp_path, [None, RED, None, BLUE, None, RED, None])
+    for reorder in (True, False):
+        answer = find(index, RED_QUERY, question, SeesRed(), reorder=reorder, other_vector=BLUE_QUERY)
+        assert (answer["time_s"], answer["score"]) == (time_s, 0.9933)
+
+
+def test_an_event_that_only_happens_in_the_wrong_order_is_rejected(tmp_path):
+    index, judge = row_clip(tmp_path, [None, RED, None, BLUE, None]), SeesRed()
+    ask = {"index": index, "query_vector": RED_QUERY, "judge": judge, "other_vector": BLUE_QUERY}
+    assert find(question="Show a red square after the blue square.", **ask) is None
+    assert find(question="Show a red square before the blue square.", **ask)["time_s"] == 1.0
+    assert set(judge.questions) == {"a red square"}  # the frames around it show the other event, not this one
+
+
+def test_a_lasting_state_still_counts_as_the_past(tmp_path):
+    """"After the bag was left there" stays true while the bag can still be seen."""
+    index = row_clip(tmp_path, [None, None, BLUE, BLUE, BLUE, BLUE])
+    evidence, order = around(index, BLUE_QUERY, "after")
+    assert order[3:].tolist() == [0, 0, 0] and (order[:2] < -0.9).all()
+    assert evidence[4] > evidence[0]
+
+
 @pytest.mark.parametrize("options, found", [
     (["--rerank"], True), (["--rerank", "--min-score", "0.9999"], False), ([], False), (["--no-check"], True)])
 def test_search_writes_the_required_format(jacket_index, tmp_path, monkeypatch, options, found):
@@ -260,6 +309,16 @@ def test_rejections_are_counted_against_the_labels():
     assert rejection.separation(kinds, scores) == 0.75
     # 0.1 to 0.5 keeps both right answers, 0.7 to 0.9 rejects both impossible ones: a tie, the wider one wins.
     assert rejection.choose(kinds, scores) == (3, 0.1, 0.5)
+    # At 0.6 one of four genuine questions is answered rightly and one of two impossible ones rejected.
+    assert rejection.expected(kinds, scores, 0.6, share=0.2) == pytest.approx(0.8 * 1 / 4 + 0.2 * 1 / 2)
+
+
+def test_the_benchmark_summary():
+    times = np.array([[1000, 2000, 3000, 9000], [1000, 2000, 3000, 5000]], float)  # two passes of four questions
+    assert benchmark.summary(times) == {"median_ms": 2500, "p95_ms": 7600, "median_ms_of_each_pass": [2500, 2500]}
+    found, moved = {"video_id": "a", "time_s": 1.0, "score": 0.9}, {"video_id": "a", "time_s": 2.0, "score": 0.7}
+    assert benchmark.compare([found, found, None, found], [found, moved, None, None]) == {
+        "questions": 4, "same_decision": 3, "same_frame": 1, "found_by_both": 2, "largest_score_change": 0.2}
 
 
 def test_the_index_keeps_the_picture_of_every_frame(tmp_path):
@@ -284,6 +343,20 @@ def test_patches_match_the_reference_preprocessing():
     assert grid.tolist() == [reference["image_grid_thw"][0].tolist()] * 2
     assert np.allclose(patches[: len(patches) // 2], reference["pixel_values"], atol=1e-5)
     assert np.array_equal(patches[: len(patches) // 2], patches[len(patches) // 2:])
+
+
+@pytest.mark.parametrize("tokens", [1, 63, 64, 65, 290])
+def test_the_faster_attention_equals_the_library_version(tokens):
+    """Only the way the triangular system is solved differs, so the numbers have to agree."""
+    import torch
+    from transformers.models.qwen3_5.modeling_qwen3_5 import torch_chunk_gated_delta_rule
+    draw = torch.Generator().manual_seed(tokens)
+    query, key, value = (torch.randn(2, tokens, 4, 32, generator=draw) for _ in range(3))
+    log_gate, beta = -torch.rand(2, tokens, 4, generator=draw), torch.rand(2, tokens, 4, generator=draw)
+    settings = {"g": log_gate, "beta": beta, "use_qk_l2norm_in_kernel": True}
+    slow, _ = torch_chunk_gated_delta_rule(query, key, value, **settings)
+    fast, _ = gated_delta_rule(query, key, value, **settings)
+    assert fast.shape == slow.shape and torch.allclose(fast, slow, rtol=1e-4, atol=1e-5)
 
 
 @pytest.mark.parametrize("width, height", [(1920, 1080), (512, 512), (1080, 1920), (3000, 100), (40, 30)])
@@ -319,12 +392,10 @@ def test_word_vectors_are_taken_from_the_file_when_needed(tmp_path):
                        torch.nn.functional.embedding(ids, table.half()))
 
 
-def test_a_model_uses_the_requested_number_format_throughout(tmp_path):
-    """Qwen3.5's settings ask for 16-bit numbers in its language half only, which crashed on a CPU."""
-    import torch
-    from safetensors.torch import save_file
-    from transformers import Qwen3_5Config, Qwen3_5Model
-    config = Qwen3_5Config(
+def tiny_settings():
+    """Qwen3.5 with two layers, one of each kind."""
+    from transformers import Qwen3_5Config
+    return Qwen3_5Config(
         text_config=dict(vocab_size=40, hidden_size=16, intermediate_size=16, num_hidden_layers=2,
                          layer_types=["linear_attention", "full_attention"], num_attention_heads=2,
                          num_key_value_heads=1, head_dim=32, linear_key_head_dim=8, linear_value_head_dim=8,
@@ -333,6 +404,26 @@ def test_a_model_uses_the_requested_number_format_throughout(tmp_path):
                                               mrope_section=[2, 1, 1], partial_rotary_factor=0.25)),
         vision_config=dict(depth=1, hidden_size=16, intermediate_size=16, num_heads=2, out_hidden_size=16,
                            num_position_embeddings=16))
+
+
+def test_every_linear_attention_layer_uses_the_faster_version():
+    import torch
+    from transformers import Qwen3_5Model
+    model = Qwen3_5Model._from_config(tiny_settings(), dtype=torch.float32).eval()
+    ids = torch.randint(0, 40, (2, 100), generator=torch.Generator().manual_seed(0))
+    with torch.inference_mode():
+        before = model(input_ids=ids).last_hidden_state
+        assert speed_up(model) == 1
+        assert model.language_model.layers[0].linear_attn.chunk_gated_delta_rule is gated_delta_rule
+        assert torch.allclose(model(input_ids=ids).last_hidden_state, before, atol=1e-5)
+
+
+def test_a_model_uses_the_requested_number_format_throughout(tmp_path):
+    """Qwen3.5's settings ask for 16-bit numbers in its language half only, which crashed on a CPU."""
+    import torch
+    from safetensors.torch import save_file
+    from transformers import Qwen3_5Model
+    config = tiny_settings()
     original = Qwen3_5Model._from_config(config, dtype=torch.float32).eval()
     save_file({name: p.detach() for name, p in original.named_parameters()}, tmp_path / "m.safetensors")
     ids = torch.tensor([[5, 39, 5, 0]])
@@ -374,6 +465,19 @@ def test_drop_command_only_drops_a_leading_command():
 ])
 def test_main_event_drops_only_ordering_clauses(text, event):
     assert main_event(text) == event
+
+
+@pytest.mark.parametrize("text, parts", [
+    ("a dog running after the car is gone.", ("a dog running", "after", "the car is gone")),
+    ("Show a red van, just before it turns left", ("Show a red van", "before", "it turns left")),
+    ("After the lights go out, find a man with a torch", ("find a man with a torch", "after", "the lights go out")),
+    ("Once the gate opens, show a horse", ("show a horse", "after", "the gate opens")),
+    ("a crowd waiting until the doors open", ("a crowd waiting", "before", "the doors open")),
+    ("a man following a cyclist", None),
+    ("the moment before the door opens", None),  # no event to look for besides the door
+])
+def test_an_order_question_names_two_events(text, parts):
+    assert split_order(text) == parts
 
 
 def test_bad_inputs_are_rejected(tmp_path):

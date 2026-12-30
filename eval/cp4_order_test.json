@@ -1,0 +1,18 @@
+[
+ {"id": "X01", "text": "Show two men in dark suits walking in beside the long table after a person in a striped shirt has walked past the trash can.", "where": {"H1": [[36.4, 42]]}, "kind": "the order agrees"},
+ {"id": "X02", "text": "Find a man in a red jacket walking across the court with a bag before two men in dark suits walk in.", "where": {"H1": [[29.5, 38.6]]}, "kind": "the order agrees"},
+ {"id": "X03", "text": "Find a person in a striped shirt walking past a trash can after the man in the red jacket has crossed the court.", "where": {}, "kind": "wrong order"},
+ {"id": "X04", "text": "Show two men in dark suits walking in beside the long table before a person in a striped shirt walks past the trash can.", "where": {}, "kind": "wrong order"},
+ {"id": "X05", "text": "Find a man in a cap sitting down on a chair after two men have shaken hands.", "where": {"H5": [[41.7, 43.2]]}, "kind": "the order decides between several times"},
+ {"id": "X06", "text": "Show a man in a cap sitting down on a chair at a small table before two men shake hands.", "where": {"H5": [[9.6, 11]]}, "kind": "the order decides between several times"},
+ {"id": "X07", "text": "After a man has put his backpack on the floor, show two men shaking hands over a small table.", "where": {"H5": [[40.7, 41.8]]}, "kind": "the order agrees"},
+ {"id": "X08", "text": "Show a man putting his backpack down on the floor after two men have shaken hands.", "where": {}, "kind": "wrong order"},
+ {"id": "X09", "text": "Show a person in a coat with a fur-trimmed hood pushing open a glass door before a man puts his backpack down on the floor.", "where": {}, "kind": "wrong order"},
+ {"id": "X10", "text": "After two men have shaken hands, show a person in a coat with a fur-trimmed hood pushing open a glass door.", "where": {"H5": [[54.7, 56.6]]}, "kind": "the order agrees"},
+ {"id": "X11", "text": "Show a man in a dark jacket and khaki trousers walking alone across the gym floor after a man in a brown jacket has walked past a person on the phone.", "where": {"H6": [[27.3, 32.7]]}, "kind": "the order agrees"},
+ {"id": "X12", "text": "Show a person with their back to the camera talking on a phone before a man in khaki trousers walks across the gym floor.", "where": {"H6": [[0, 21.3]]}, "kind": "the order agrees"},
+ {"id": "X13", "text": "Find a man in a brown jacket walking past a person who is on the phone after a man in khaki trousers has crossed the gym floor.", "where": {}, "kind": "wrong order"},
+ {"id": "X14", "text": "Show a person talking on a phone in front of a crowd after a man in khaki trousers has walked alone across the gym floor.", "where": {}, "kind": "wrong order"},
+ {"id": "X15", "text": "Show a man alone at a small high table with his backpack on the floor before two men shake hands.", "where": {"H5": [[10, 39.3]]}, "kind": "the order agrees"},
+ {"id": "X16", "text": "Show a man alone at a small high table with his backpack on the floor after two men have shaken hands.", "where": {}, "kind": "wrong order"}
+]

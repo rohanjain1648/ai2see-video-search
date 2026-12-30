@@ -58,7 +58,7 @@ def cmd_search(args) -> None:
     import torch
     from videosearch.encoder import Encoder
     from videosearch.search import MIN_SCORE, find
-    from videosearch.text import main_event
+    from videosearch.text import main_event, split_order
     min_score = MIN_SCORE if args.min_score is None else args.min_score
     encoder = Encoder(index.meta["model"], args.device)
     encoder.encode_text("warm up")
@@ -67,7 +67,9 @@ def cmd_search(args) -> None:
     vectors, latencies = [], []
     for query in queries:
         tick = time.perf_counter()
-        vectors.append(encoder.encode_text(main_event(query["text"])))
+        parts = split_order(query["text"]) if args.order else None
+        vectors.append((encoder.encode_text(main_event(query["text"])),
+                        encoder.encode_text(parts[2]) if parts else None))
         latencies.append(time.perf_counter() - tick)
 
     judge, reorder = None, on_gpu if args.rerank is None else args.rerank
@@ -79,9 +81,9 @@ def cmd_search(args) -> None:
         judge.log_odds("warm up", [np.zeros((512, 512, 3), np.uint8)], 512 * 512)
         load_seconds += time.perf_counter() - started
     answers = []
-    for i, (query, vector) in enumerate(zip(queries, vectors)):
+    for i, (query, (vector, other)) in enumerate(zip(queries, vectors)):
         tick = time.perf_counter()
-        best = find(index, vector, query["text"], judge, reorder, args.check, min_score, args.shortlist)
+        best = find(index, vector, query["text"], judge, reorder, args.check, min_score, args.shortlist, other)
         latencies[i] = (latencies[i] + time.perf_counter() - tick) * 1000
         answers.append({"id": query["id"], **({"status": "FOUND", **best} if best else {"status": "NOT_FOUND"})})
     write_json(args.out, answers)
@@ -118,6 +120,8 @@ def main() -> None:
     p.add_argument("--shortlist", type=int, default=20, help="frames per question shown to the second model")
     p.add_argument("--check", action=argparse.BooleanOptionalAction, default=True,
                    help="let the second model confirm the best frame, or else answer NOT_FOUND")
+    p.add_argument("--order", action=argparse.BooleanOptionalAction, default=True,
+                   help='for "X after Y" or "X before Y", also look for Y on the right side of X in the same video')
     p.add_argument("--min-score", type=float, help="answer NOT_FOUND below this score, from 0 (always answer) to 1; "
                    "the default was chosen on labelled questions")
     p.add_argument("--device", default="auto", help="auto, cpu or cuda")

@@ -4,7 +4,8 @@
     python scripts/rejection.py --labels eval/cp3_calibration.json --scores scores.json --choose
 
 --min-score 0 never rejects, so the file holds the score of every question and any threshold
-can be tried on it. Labels with an empty "where" are impossible: no video shows them. Labels
+can be tried on it. Several files can be given, in the same order for both options; --mix then
+shows what each threshold would give if more or fewer of the questions were impossible. Labels with an empty "where" are impossible: no video shows them. Labels
 were written by the coding agent from decoded frames; main.py never reads them.
 """
 from __future__ import annotations
@@ -61,16 +62,25 @@ def separation(kinds: list[str], scores: np.ndarray) -> float:
     return float(((gaps > 0) + 0.5 * (gaps == 0)).mean())
 
 
+def expected(kinds: list[str], scores: np.ndarray, threshold: float, share: float) -> float:
+    """Part of the questions answered rightly if this share of them were impossible."""
+    impossible = np.array([k == "impossible" for k in kinds])
+    right = np.array([k == "right" for k in kinds])
+    kept, rejected = (right & (scores >= threshold))[~impossible].mean(), (scores < threshold)[impossible].mean()
+    return float((1 - share) * kept + share * rejected)
+
+
 def main() -> None:
     from videosearch.search import MIN_SCORE
     parser = argparse.ArgumentParser()
-    parser.add_argument("--labels", required=True)
-    parser.add_argument("--scores", required=True, help="answers written with --min-score 0")
+    parser.add_argument("--labels", required=True, nargs="+")
+    parser.add_argument("--scores", required=True, nargs="+", help="answers written with --min-score 0")
     parser.add_argument("--threshold", type=float, default=MIN_SCORE)
     parser.add_argument("--choose", action="store_true", help="find the best threshold for these questions")
+    parser.add_argument("--mix", action="store_true", help="compare thresholds for several shares of impossible questions")
     args = parser.parse_args()
-    labels = json.loads(Path(args.labels).read_text(encoding="utf-8"))
-    answers = json.loads(Path(args.scores).read_text(encoding="utf-8"))
+    labels, answers = ([row for path in paths for row in json.loads(Path(path).read_text(encoding="utf-8"))]
+                       for paths in (args.labels, args.scores))
     if [q["id"] for q in labels] != [a["id"] for a in answers] or any(a["status"] != "FOUND" for a in answers):
         sys.exit("error: --scores must answer every question of --labels, in the same order; use --min-score 0")
     kinds = [kind(q, a) for q, a in zip(labels, answers)]
@@ -83,6 +93,14 @@ def main() -> None:
         right, low, high = choose(kinds, scores)
         print(f"best threshold: {(low + high) / 2:.3f}, the middle of {low:.4f} to {high:.4f}, with {right} right "
               f"decisions of {len(kinds) - kinds.count('wrong')}")
+    if args.mix:
+        shares = (1 / 6, 1 / 4, 1 / 3, 1 / 2)
+        print("\nright decisions if this part of the questions is impossible")
+        print("threshold  " + "".join(f"{share:>8.0%}" for share in shares) + "   genuine kept  impossible rejected")
+        for t in (0.2, 0.25, 0.3, 0.35, 0.4, 0.45, 0.5, 0.55, 0.61, 0.65, 0.7):
+            c = count(kinds, scores, t)
+            print(f"{t:9.2f}  " + "".join(f"{expected(kinds, scores, t, share):8.1%}" for share in shares)
+                  + f"{c['right answers']:>15}{c['false matches rejected']:>21}")
     before, after = count(kinds, scores, 0), count(kinds, scores, args.threshold)
     print(f"\n{'':26}{'always answer':>14}{f'reject < {args.threshold:g}':>16}")
     for name in OUTCOMES.values():
